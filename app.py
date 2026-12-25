@@ -8,7 +8,7 @@ from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 
 from core.constants import DOMAINS
-from core.cv_parser import extract_text_from_pdf_bytes, parse_cv_text
+from core.cv_parser import extract_cv_payload, parse_cv_text
 from core.database import (
     authenticate_user,
     create_user,
@@ -126,10 +126,10 @@ def page_profile(request: Request, saved: str = ""):
 async def upload_cv(request: Request, cv_file: UploadFile = File(...)):
     user = _get_current_user(request)
     pdf_bytes = await cv_file.read()
-    text = extract_text_from_pdf_bytes(pdf_bytes)
+    text, extra_uris = extract_cv_payload(pdf_bytes)
     existing = get_user_profile(user["id"])
     if text:
-        parsed = parse_cv_text(text)
+        parsed = parse_cv_text(text, extra_uris=extra_uris)
         merged = {
             "full_name": parsed.get("full_name") or existing.get("full_name") or user["full_name"],
             "email": parsed.get("email") or existing.get("email") or user["email"],
@@ -137,10 +137,10 @@ async def upload_cv(request: Request, cv_file: UploadFile = File(...)):
             "degree_year": parsed.get("degree_year") or existing.get("degree_year"),
             "primary_domain": parsed.get("primary_domain") or existing.get("primary_domain", "tech"),
             "bio_tagline": parsed.get("bio_tagline") or existing.get("bio_tagline"),
-            "portfolio_url": parsed.get("portfolio_url") or existing.get("portfolio_url"),
-            "github_url": parsed.get("github_url") or existing.get("github_url"),
-            "linkedin_url": parsed.get("linkedin_url") or existing.get("linkedin_url"),
-            "work_sample_url": parsed.get("work_sample_url") or existing.get("work_sample_url"),
+            "portfolio_url": parsed.get("portfolio_url") or "",
+            "github_url": parsed.get("github_url") or "",
+            "linkedin_url": parsed.get("linkedin_url") or "",
+            "work_sample_url": parsed.get("work_sample_url") or "",
             "skills": parsed.get("skills") or existing.get("skills", []),
             "highlights": parsed.get("highlights") or existing.get("highlights", []),
             "custom_pitch_template": existing.get("custom_pitch_template", ""),
