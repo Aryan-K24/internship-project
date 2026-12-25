@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}OpportunityAtlas — Free Multi-Domain Internships & Global Fellowships{% endblock %}</title>
-  <meta name="description" content="{% block meta_desc %}Discover verified paid internships, global & Indian research fellowships, commerce, content writing, filmmaking, and engineering opportunities — with zero-cost CV-tailored cold emails.{% endblock %}">
+  <title>{% block title %}OpportunityAtlas — Paid Internships &amp; Global Research Index{% endblock %}</title>
+  <meta name="description" content="{% block meta_desc %}An independent, spam-free index of verified paid internships, global &amp; Indian research fellowships, finance, writing, filmmaking, and engineering roles — with a ₹0 CV-tailored cold-email studio.{% endblock %}">
   {% block og_tags %}{% endblock %}
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -12,17 +12,25 @@
       theme: {
         extend: {
           colors: {
-            brand: {
-              50: '#EEF2FF',
-              100: '#E0E7FF',
-              500: '#6366F1',
-              600: '#4F46E5',
-              700: '#4338CA'
+            paper: '#F6F4EF',
+            ink: '#161614',
+            muted: '#5E5D58',
+            line: '#E3DFD6',
+            accent: {
+              DEFAULT: '#C2410C',
+              soft: '#FFF3EC',
+              border: '#FDBA9A',
+              dark: '#9A3412'
+            },
+            forest: {
+              DEFAULT: '#0F5132',
+              soft: '#EAF6EF',
+              border: '#B7E1C8'
             }
           },
           fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
             sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-            display: ['"Space Grotesk"', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace']
           }
         }
@@ -32,73 +40,84 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body {
-      background-color: #F8FAFC;
-      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
-      background-size: 24px 24px;
-      color: #0F172A;
+      background-color: #F6F4EF;
+      color: #161614;
+      -webkit-font-smoothing: antialiased;
     }
-    .card-shadow {
-      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    .sheet {
+      background: #FFFFFF;
+      border: 1px solid #E3DFD6;
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease, border-color 0.18s ease;
     }
-    .card-shadow:hover {
+    .sheet-interactive:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 28px -4px rgba(79, 70, 229, 0.12), 0 4px 12px -2px rgba(15, 23, 42, 0.05);
-      border-color: #C7D2FE;
+      border-color: #161614;
+      box-shadow: 0 10px 26px -10px rgba(22, 22, 20, 0.14);
     }
     .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
-    .custom-scrollbar::-webkit-scrollbar-track { background: #F1F5F9; border-radius: 6px; }
-    .custom-scrollbar::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #F6F4EF; border-radius: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #CEC9BD; border-radius: 6px; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col font-sans">
+<body class="min-h-screen flex flex-col font-sans selection:bg-accent selection:text-white">
 
-  <!-- Top Navigation -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-8 py-3 shadow-sm">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-      <a href="/" class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center shadow-md shadow-brand-500/20 text-white font-display font-bold text-base">
-          OA
+  <!-- Editorial Top Bar -->
+  <div class="bg-ink text-paper text-[11px] font-mono py-1.5 px-4 text-center tracking-wide">
+    <span class="opacity-80">INDEX EDITION</span>
+    <span class="mx-2 text-stone-500">•</span>
+    <span>ZERO UNPAID LISTINGS</span>
+    <span class="mx-2 text-stone-500">•</span>
+    <span class="text-emerald-300">100% FREE FOR STUDENTS ACROSS ALL 6 STREAMS</span>
+  </div>
+
+  <header class="sticky top-0 z-40 bg-paper/92 backdrop-blur-md border-b border-line px-4 sm:px-8 py-3.5">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-ink text-paper flex items-center justify-center font-serif text-xl italic tracking-tight shadow-sm group-hover:bg-accent transition-colors">
+          Oa
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <span class="text-base sm:text-lg font-bold text-slate-900 font-display tracking-tight">
-              Opportunity<span class="text-brand-600">Atlas</span>
+            <span class="font-serif text-2xl leading-none tracking-tight text-ink">
+              Opportunity<span class="italic text-accent">Atlas</span>
             </span>
-            <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-              100% FREE FOR STUDENTS
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-mono font-medium bg-white border border-line text-muted">
+              BETA
             </span>
           </div>
-          <p class="text-[11px] text-slate-500 font-medium hidden sm:block">
-            India &amp; Global Paid Internships • Research Institutes • ₹0 CV Cold-Email Studio
+          <p class="text-[11px] text-muted font-medium hidden sm:block mt-0.5">
+            Paid Internships, Global Research Labs &amp; ₹0 CV Cold-Email Studio
           </p>
         </div>
       </a>
 
-      <nav class="flex items-center gap-1.5 sm:gap-2 text-xs font-semibold overflow-x-auto">
-        <a href="/" class="px-3 py-2 rounded-xl {{ 'bg-brand-50 text-brand-700 border border-brand-200' if active_page == 'explore' else 'text-slate-600 hover:bg-slate-100' }} transition whitespace-nowrap">
-          <i class="fa-solid fa-compass mr-1"></i> Explore
+      <nav class="flex items-center gap-1 sm:gap-1.5 text-xs font-semibold overflow-x-auto">
+        <a href="/" class="px-3.5 py-2 rounded-xl {{ 'bg-ink text-paper shadow-sm' if active_page == 'explore' else 'text-muted hover:text-ink hover:bg-white/70' }} transition whitespace-nowrap">
+          Index
         </a>
-        <a href="/profile" class="px-3 py-2 rounded-xl {{ 'bg-brand-50 text-brand-700 border border-brand-200' if active_page == 'profile' else 'text-slate-600 hover:bg-slate-100' }} transition whitespace-nowrap">
-          <i class="fa-solid fa-file-arrow-up mr-1"></i> CV &amp; Draft Studio
+        <a href="/profile" class="px-3.5 py-2 rounded-xl {{ 'bg-ink text-paper shadow-sm' if active_page == 'profile' else 'text-muted hover:text-ink hover:bg-white/70' }} transition whitespace-nowrap flex items-center gap-1.5">
+          <i class="fa-solid fa-wand-magic-sparkles text-[11px] {{ 'text-amber-300' if active_page == 'profile' else 'text-accent' }}"></i>
+          <span>CV &amp; Draft Studio</span>
         </a>
-        <a href="/tracker" class="px-3 py-2 rounded-xl {{ 'bg-brand-50 text-brand-700 border border-brand-200' if active_page == 'tracker' else 'text-slate-600 hover:bg-slate-100' }} transition whitespace-nowrap">
-          <i class="fa-solid fa-list-check mr-1"></i> My Tracker
+        <a href="/tracker" class="px-3.5 py-2 rounded-xl {{ 'bg-ink text-paper shadow-sm' if active_page == 'tracker' else 'text-muted hover:text-ink hover:bg-white/70' }} transition whitespace-nowrap">
+          Pipeline Tracker
         </a>
-        <a href="/sponsor" class="px-3 py-2 rounded-xl {{ 'bg-brand-50 text-brand-700 border border-brand-200' if active_page == 'sponsor' else 'text-slate-600 hover:bg-slate-100' }} transition whitespace-nowrap">
-          <i class="fa-solid fa-bullhorn mr-1"></i> Sponsor / Post
+        <a href="/sponsor" class="px-3.5 py-2 rounded-xl {{ 'bg-ink text-paper shadow-sm' if active_page == 'sponsor' else 'text-muted hover:text-ink hover:bg-white/70' }} transition whitespace-nowrap">
+          Feature / Partner
         </a>
 
+        <div class="h-5 w-px bg-line mx-1 hidden sm:block"></div>
+
         {% if current_user and current_user.id != 1 %}
-          <span class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-800 border border-slate-200 whitespace-nowrap">
-            <i class="fa-solid fa-user-check text-emerald-600 mr-1"></i>{{ current_user.full_name }}
+          <span class="px-3 py-1.5 rounded-xl bg-white text-ink border border-line whitespace-nowrap font-mono text-[11px]">
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5"></span>{{ current_user.full_name }}
           </span>
-          <a href="/auth/logout" class="px-2.5 py-1.5 rounded-xl text-slate-500 hover:text-rose-600 transition">Logout</a>
+          <a href="/auth/logout" class="px-2.5 py-1.5 rounded-xl text-muted hover:text-rose-700 transition">Logout</a>
         {% else %}
-          <button onclick="openAuthModal()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold transition whitespace-nowrap shadow-sm">
+          <button onclick="openAuthModal()" class="px-3.5 py-2 rounded-xl bg-accent hover:bg-accent-dark text-white font-bold transition whitespace-nowrap shadow-sm">
             Sign In / Join
           </button>
         {% endif %}
@@ -106,52 +125,55 @@
     </div>
   </header>
 
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-6">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-7">
     {% block content %}{% endblock %}
   </main>
 
-  <footer class="border-t border-slate-200 bg-white/80 mt-10 py-6 px-4 sm:px-8 text-xs text-slate-500">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-      <p><strong>OpportunityAtlas (Beta)</strong> — Verified Paid Internships &amp; Global Fellowships across 6 Student Domains. Always ₹0 for students.</p>
-      <div class="flex items-center gap-4">
-        <a href="/profile" class="hover:text-brand-600 font-medium">Upload CV</a>
-        <a href="/tracker" class="hover:text-brand-600 font-medium">Application Tracker</a>
-        <a href="/sponsor" class="hover:text-brand-600 font-medium">Partner / Feature a Role</a>
+  <footer class="border-t border-line bg-white/70 mt-14 py-7 px-4 sm:px-8 text-xs text-muted">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <span class="font-serif text-lg text-ink">Opportunity<span class="italic text-accent">Atlas</span></span>
+        <span>— Independent paid opportunity &amp; fellowship directory. Always free for students.</span>
+      </div>
+      <div class="flex items-center gap-5 font-medium">
+        <a href="/profile" class="hover:text-ink">CV Studio</a>
+        <a href="/tracker" class="hover:text-ink">My Pipeline</a>
+        <a href="/sponsor" class="hover:text-ink">Sponsor / Post Role</a>
       </div>
     </div>
   </footer>
 
   <!-- Auth Modal -->
-  <div id="authModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
-    <div class="bg-white border border-slate-200 max-w-md w-full rounded-3xl p-6 shadow-2xl relative">
-      <button onclick="closeAuthModal()" class="absolute right-4 top-4 w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center">
+  <div id="authModal" class="fixed inset-0 z-50 bg-ink/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white border border-line max-w-md w-full rounded-3xl p-7 shadow-2xl relative">
+      <button onclick="closeAuthModal()" class="absolute right-4 top-4 w-8 h-8 rounded-xl bg-paper hover:bg-line text-muted flex items-center justify-center">
         <i class="fa-solid fa-xmark"></i>
       </button>
-      <h3 class="text-lg font-bold text-slate-900 font-display">Student Account</h3>
-      <p class="text-xs text-slate-500 mt-1 mb-4">Save your uploaded CV, auto-reflecting cold emails, and personal application tracker privately.</p>
+      <h3 class="font-serif text-2xl text-ink">Save Your Personal Workspace</h3>
+      <p class="text-xs text-muted mt-1 mb-5">Keep your parsed CV, auto-reflecting cold emails, and application pipeline private across sessions.</p>
 
-      <div class="flex gap-2 p-1 bg-slate-100 rounded-xl text-xs font-semibold mb-4">
-        <button onclick="switchAuthTab('register')" id="btnAuthReg" class="flex-1 py-2 rounded-lg bg-white text-slate-900 shadow-sm">Create Free Account</button>
-        <button onclick="switchAuthTab('login')" id="btnAuthLog" class="flex-1 py-2 rounded-lg text-slate-600">Sign In</button>
+      <div class="flex gap-1.5 p-1 bg-paper rounded-xl text-xs font-semibold mb-4 border border-line">
+        <button onclick="switchAuthTab('register')" id="btnAuthReg" class="flex-1 py-2 rounded-lg bg-white text-ink shadow-sm">Create Free Account</button>
+        <button onclick="switchAuthTab('login')" id="btnAuthLog" class="flex-1 py-2 rounded-lg text-muted">Sign In</button>
       </div>
 
       <form id="authRegisterForm" action="/auth/register" method="POST" class="space-y-3 text-xs">
-        <input type="text" name="full_name" required placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand-500">
-        <input type="email" name="email" required placeholder="Email Address" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand-500">
-        <input type="password" name="password" required minlength="6" placeholder="Password (min 6 chars)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand-500">
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold transition shadow-sm">Create Account &amp; Upload CV</button>
+        <input type="text" name="full_name" required placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl bg-paper border border-line focus:outline-none focus:border-ink">
+        <input type="email" name="email" required placeholder="Email Address" class="w-full px-3.5 py-2.5 rounded-xl bg-paper border border-line focus:outline-none focus:border-ink">
+        <input type="password" name="password" required minlength="6" placeholder="Password (min 6 chars)" class="w-full px-3.5 py-2.5 rounded-xl bg-paper border border-line focus:outline-none focus:border-ink">
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-accent hover:bg-accent-dark text-white font-bold transition shadow-sm">Create Free Account &amp; Upload CV</button>
       </form>
 
       <form id="authLoginForm" action="/auth/login" method="POST" class="space-y-3 text-xs hidden">
-        <input type="email" name="email" required placeholder="Email Address" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand-500">
-        <input type="password" name="password" required placeholder="Password" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand-500">
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold transition shadow-sm">Sign In</button>
+        <input type="email" name="email" required placeholder="Email Address" class="w-full px-3.5 py-2.5 rounded-xl bg-paper border border-line focus:outline-none focus:border-ink">
+        <input type="password" name="password" required placeholder="Password" class="w-full px-3.5 py-2.5 rounded-xl bg-paper border border-line focus:outline-none focus:border-ink">
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-ink hover:bg-stone-800 text-white font-bold transition shadow-sm">Sign In</button>
       </form>
     </div>
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-slate-900 text-white text-xs shadow-2xl transform translate-y-20 opacity-0 transition-all duration-300 flex items-center gap-2 font-medium">
+  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-ink text-paper text-xs shadow-2xl transform translate-y-20 opacity-0 transition-all duration-300 flex items-center gap-2 font-medium border border-stone-700">
     <i class="fa-solid fa-circle-check text-emerald-400"></i>
     <span id="toastMsg">Done</span>
   </div>
@@ -169,8 +191,8 @@
       const isReg = tab === 'register';
       document.getElementById('authRegisterForm').classList.toggle('hidden', !isReg);
       document.getElementById('authLoginForm').classList.toggle('hidden', isReg);
-      document.getElementById('btnAuthReg').className = isReg ? 'flex-1 py-2 rounded-lg bg-white text-slate-900 shadow-sm' : 'flex-1 py-2 rounded-lg text-slate-600';
-      document.getElementById('btnAuthLog').className = !isReg ? 'flex-1 py-2 rounded-lg bg-white text-slate-900 shadow-sm' : 'flex-1 py-2 rounded-lg text-slate-600';
+      document.getElementById('btnAuthReg').className = isReg ? 'flex-1 py-2 rounded-lg bg-white text-ink shadow-sm' : 'flex-1 py-2 rounded-lg text-muted';
+      document.getElementById('btnAuthLog').className = !isReg ? 'flex-1 py-2 rounded-lg bg-white text-ink shadow-sm' : 'flex-1 py-2 rounded-lg text-muted';
     }
     function copyTextValue(text, msg) {
       if (navigator.clipboard && window.isSecureContext) {

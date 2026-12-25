@@ -1,42 +1,43 @@
 {% extends "base.html" %}
-{% block title %}My Application Tracker — OpportunityAtlas{% endblock %}
+{% block title %}Pipeline Tracker — OpportunityAtlas{% endblock %}
 
 {% block content %}
-<div class="space-y-5">
-  <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 card-shadow">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="space-y-6">
+  <div class="sheet rounded-3xl p-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div>
-        <h1 class="text-2xl font-extrabold text-slate-900 font-display">My Personal Tracker</h1>
-        <p class="text-xs text-slate-500 mt-1">
-          Opened links land in <strong>Pending Review</strong> first so your <strong>Applied</strong> list only holds confirmed submissions.
+        <span class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">APPLICATION PIPELINE</span>
+        <h1 class="font-serif text-3xl text-ink mt-0.5">Pending Review → Applied → Rejected</h1>
+        <p class="text-xs text-muted mt-1">
+          Links you click move into <strong>Pending Review</strong> first so your <strong>Applied</strong> count stays 100% honest.
         </p>
       </div>
       <div class="flex items-center gap-2">
-        <select id="tSort" onchange="loadTracker()" class="bg-slate-50 border border-slate-200 text-xs font-semibold rounded-xl px-3 py-2">
+        <select id="tSort" onchange="loadTracker()" class="bg-paper border border-line text-xs font-semibold rounded-xl px-3 py-2">
           <option value="newest" selected>Sort: Newest Updated</option>
           <option value="oldest">Sort: Oldest Updated</option>
         </select>
-        <a href="/" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold">+ Explore More</a>
+        <a href="/" class="px-4 py-2 rounded-xl bg-ink text-paper text-xs font-bold">+ Browse Index</a>
       </div>
     </div>
 
-    <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-slate-100 text-xs font-bold">
-      <button onclick="setTab('Pending Review')" id="ttab-Pending Review" class="px-4 py-2 rounded-xl bg-amber-50 text-amber-800 border-2 border-amber-400">
+    <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-line text-xs font-bold">
+      <button onclick="setTab('Pending Review')" id="ttab-Pending Review" class="px-4 py-2 rounded-xl bg-ink text-paper shadow-sm">
         ⏳ Pending Review (<span id="tc-Pending Review">{{ stats.pending_review }}</span>)
       </button>
-      <button onclick="setTab('Applied')" id="ttab-Applied" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 border border-slate-200">
+      <button onclick="setTab('Applied')" id="ttab-Applied" class="px-4 py-2 rounded-xl bg-paper text-ink border border-line">
         ✓ Applied (<span id="tc-Applied">{{ stats.applied }}</span>)
       </button>
-      <button onclick="setTab('Rejected')" id="ttab-Rejected" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 border border-slate-200">
+      <button onclick="setTab('Rejected')" id="ttab-Rejected" class="px-4 py-2 rounded-xl bg-paper text-ink border border-line">
         ✕ Rejected (<span id="tc-Rejected">{{ stats.rejected }}</span>)
       </button>
     </div>
   </div>
 
-  <div id="trackerGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-  <div id="trackerEmpty" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200">
-    <p class="text-sm font-bold text-slate-700">No items in this section yet!</p>
-    <p class="text-xs text-slate-500 mt-1">Click "Apply" on any role in Explore to inspect it in Pending Review.</p>
+  <div id="trackerGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  <div id="trackerEmpty" class="hidden text-center py-16 sheet rounded-3xl">
+    <p class="font-serif text-2xl text-ink">Nothing in this stage yet</p>
+    <p class="text-xs text-muted mt-1">Click "Apply" on any listing in the Index to inspect it in Pending Review.</p>
   </div>
 </div>
 {% endblock %}
@@ -50,11 +51,9 @@
     curTab = t;
     ['Pending Review', 'Applied', 'Rejected'].forEach(k => {
       const el = document.getElementById('ttab-' + k);
-      if (k === t) {
-        el.className = 'px-4 py-2 rounded-xl bg-slate-900 text-white border-2 border-slate-900 shadow-sm';
-      } else {
-        el.className = 'px-4 py-2 rounded-xl bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200';
-      }
+      el.className = k === t
+        ? 'px-4 py-2 rounded-xl bg-ink text-paper shadow-sm'
+        : 'px-4 py-2 rounded-xl bg-paper text-ink border border-line hover:border-ink';
     });
     loadTracker();
   }
@@ -81,36 +80,34 @@
       let actions = '';
       if (curTab === 'Pending Review') {
         actions = `
-          <button onclick="updateStatus(${o.id}, 'Applied')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">✓ Applied</button>
-          <button onclick="updateStatus(${o.id}, 'Rejected')" class="px-3 py-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold">✕ Rejected</button>
-          <button onclick="updateStatus(${o.id}, 'Clear')" class="px-3 py-1.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-medium">↩ To Feed</button>
+          <button onclick="updateStatus(${o.id}, 'Applied')" class="px-3 py-1.5 rounded-xl bg-forest text-white text-xs font-bold">✓ Applied</button>
+          <button onclick="updateStatus(${o.id}, 'Rejected')" class="px-3 py-1.5 rounded-xl border border-line hover:border-rose-400 text-muted hover:text-rose-700 text-xs font-semibold">✕ Rejected</button>
+          <button onclick="updateStatus(${o.id}, 'Clear')" class="px-3 py-1.5 rounded-xl border border-line text-muted hover:text-ink text-xs">↩ Feed</button>
         `;
       } else if (curTab === 'Applied') {
         actions = `
-          <button onclick="updateStatus(${o.id}, 'Rejected')" class="px-3 py-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold">✕ Rejected</button>
-          <button onclick="updateStatus(${o.id}, 'Clear')" class="px-3 py-1.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-medium">↩ To Feed</button>
+          <button onclick="updateStatus(${o.id}, 'Rejected')" class="px-3 py-1.5 rounded-xl border border-line hover:border-rose-400 text-muted hover:text-rose-700 text-xs font-semibold">✕ Rejected</button>
+          <button onclick="updateStatus(${o.id}, 'Clear')" class="px-3 py-1.5 rounded-xl border border-line text-muted hover:text-ink text-xs">↩ Feed</button>
         `;
       } else {
-        actions = `
-          <button onclick="updateStatus(${o.id}, 'Clear')" class="px-3.5 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold">↩ Restore to Feed</button>
-        `;
+        actions = `<button onclick="updateStatus(${o.id}, 'Clear')" class="px-3.5 py-1.5 rounded-xl bg-ink text-paper text-xs font-bold">↩ Restore to Index</button>`;
       }
       return `
-        <div class="rounded-2xl bg-white border border-slate-200 p-5 flex flex-col justify-between card-shadow">
+        <article class="sheet rounded-2xl p-5 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between text-[11px] mb-2">
-              <span class="px-2.5 py-0.5 rounded-full bg-slate-100 font-bold text-slate-700">${o.domain_meta.short}</span>
-              <span class="font-mono text-slate-400">${o.source}</span>
+            <div class="flex items-center justify-between text-[10px] font-mono uppercase text-muted pb-2.5 border-b border-line/70">
+              <span class="font-bold text-ink">${o.domain_meta.short}</span>
+              <span>${o.source}</span>
             </div>
-            <a href="/role/${o.id}" class="font-bold text-base text-slate-900 font-display hover:text-brand-600 block">${o.title}</a>
-            <p class="text-xs font-semibold text-slate-500 mt-1">${o.organization} • ${o.location}</p>
-            <span class="inline-block mt-2 px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">${o.stipend}</span>
+            <a href="/role/${o.id}" class="font-bold text-base text-ink hover:text-accent block mt-3">${o.title}</a>
+            <p class="text-xs font-semibold text-muted mt-1">${o.organization} • ${o.location}</p>
+            <span class="inline-block mt-2.5 px-2.5 py-0.5 rounded-md bg-forest-soft text-forest border border-forest-border font-mono text-[11px] font-semibold">${o.stipend}</span>
           </div>
-          <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+          <div class="mt-4 pt-3 border-t border-line/70 flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-1.5">${actions}</div>
-            <a href="${o.url}" target="_blank" class="text-xs font-semibold text-brand-600 hover:underline">Portal ↗</a>
+            <a href="${o.url}" target="_blank" class="text-xs font-bold text-accent hover:underline">Portal ↗</a>
           </div>
-        </div>
+        </article>
       `;
     }).join('');
   }
@@ -121,7 +118,7 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ opportunity_id: id, status: st })
     });
-    showToast(st === 'Clear' ? 'Restored to main Explore feed' : `Updated to ${st}`);
+    showToast(st === 'Clear' ? 'Restored to Index' : `Moved to ${st}`);
     loadTracker();
   }
 </script>

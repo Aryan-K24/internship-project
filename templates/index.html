@@ -1,168 +1,204 @@
 {% extends "base.html" %}
-{% block title %}Explore Verified Paid Internships & Research Fellowships — OpportunityAtlas{% endblock %}
+{% block title %}OpportunityAtlas — Verified Paid Internships &amp; Global Fellowships{% endblock %}
 
 {% block content %}
-  <!-- Hero & Quick Stats -->
-  <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 mb-6 card-shadow">
-    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-      <div class="max-w-2xl">
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-50 text-brand-700 border border-brand-200 text-[11px] font-mono font-bold mb-2">
-          <i class="fa-solid fa-shield-halved"></i> ZERO UNPAID SPAM • INDIA &amp; GLOBAL • RESEARCH &amp; INDUSTRY
-        </span>
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
-          Paid Internships &amp; Global Fellowships Across Every Stream
+  <!-- Asymmetric Editorial Masthead + Command Bar -->
+  <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-7">
+    <!-- Left Headline Sheet -->
+    <div class="lg:col-span-8 sheet rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="px-2.5 py-1 rounded-md bg-forest-soft text-forest border border-forest-border text-[11px] font-mono font-semibold">
+            <i class="fa-solid fa-check-double mr-1"></i> VERIFIED PAID ONLY
+          </span>
+          <span class="px-2.5 py-1 rounded-md bg-paper text-muted border border-line text-[11px] font-mono">
+            INDIA + GLOBAL LABS • 6 STREAMS
+          </span>
+        </div>
+
+        <h1 class="font-serif text-3xl sm:text-5xl text-ink leading-[1.06] tracking-tight">
+          Not just another job board — <span class="italic text-accent">every paid path</span> across industry &amp; research.
         </h1>
-        <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-          Covering <strong>Tech, Research Institutes, Commerce/Finance, Content Writing, Filmmaking/Design, and Core Engineering</strong>.
-          Upload your CV once in the <a href="/profile" class="text-brand-600 font-bold hover:underline">CV &amp; Draft Studio</a> — your tailored cold emails update automatically across every listing.
+
+        <p class="text-xs sm:text-sm text-muted mt-3 max-w-2xl leading-relaxed">
+          Curated daily from direct startup boards, Indian &amp; international research institutes, finance &amp; policy portals, and film/writing studios. Upload your CV once in the studio to generate tailored cold emails automatically.
         </p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-3">
-        <div class="px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-center">
-          <div class="text-xl font-extrabold text-slate-900 font-display" id="heroTotal">{{ stats.total_active }}</div>
-          <div class="text-[11px] text-slate-500 font-medium">Verified Roles</div>
+      <!-- Command Search Inside Masthead -->
+      <div class="mt-6 pt-5 border-t border-line flex flex-col sm:flex-row gap-2.5">
+        <div class="relative flex-1">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-muted text-xs"></i>
+          <input type="text" id="searchInput" oninput="debounceSearch()" placeholder="Try 'cern', 'video editing', 'rbi', 'full stack bangalore', 'remote writing'..." class="w-full pl-10 pr-8 py-3 rounded-2xl bg-paper border border-line text-xs sm:text-sm text-ink placeholder-stone-400 focus:outline-none focus:border-ink focus:bg-white transition">
+          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-ink text-xs px-1">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
         </div>
-        <div class="px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-center">
-          <div class="text-xl font-extrabold text-brand-600 font-display" id="heroSources">{{ stats.sources_count }}</div>
-          <div class="text-[11px] text-slate-500 font-medium">Active Sources</div>
-        </div>
-        <button onclick="runLiveScout()" id="btnScoutNow" class="px-4 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition shadow-md shadow-brand-500/20 flex items-center gap-2">
-          <i class="fa-solid fa-bolt"></i>
+        <button onclick="runLiveScout()" id="btnScoutNow" class="px-5 py-3 rounded-2xl bg-ink hover:bg-stone-800 text-paper text-xs font-bold transition flex items-center justify-center gap-2 whitespace-nowrap shadow-sm">
+          <i class="fa-solid fa-rotate"></i>
           <span>Refresh Live Feeds</span>
         </button>
       </div>
     </div>
 
-    <!-- 6 Domain Selector Pills -->
-    <div class="mt-5 pt-5 border-t border-slate-100 flex items-center gap-2 overflow-x-auto pb-1">
-      <button onclick="setDomain('all')" id="dom-all" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold whitespace-nowrap transition shadow-sm">
-        All Domains <span class="ml-1 opacity-80 font-mono">({{ stats.total_active }})</span>
+    <!-- Right Bento Pulse & CV Shortcut -->
+    <div class="lg:col-span-4 flex flex-col gap-4">
+      <div class="sheet rounded-3xl p-5 flex-1 flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-mono uppercase tracking-wider text-muted font-semibold">Live Index Pulse</span>
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-mono text-forest font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> ACTIVE
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 my-3">
+          <div class="p-3 rounded-2xl bg-paper border border-line">
+            <div class="font-serif text-3xl text-ink leading-none" id="heroTotal">{{ stats.total_active }}</div>
+            <div class="text-[11px] text-muted font-medium mt-1">Open Paid Roles</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-paper border border-line">
+            <div class="font-serif text-3xl text-accent leading-none" id="heroSources">{{ stats.sources_count }}</div>
+            <div class="text-[11px] text-muted font-medium mt-1">Live Sources</div>
+          </div>
+        </div>
+
+        <a href="/tracker" class="w-full px-3.5 py-2.5 rounded-xl bg-accent-soft hover:bg-orange-100 text-accent-dark border border-accent-border text-xs font-bold flex items-center justify-between transition">
+          <span><i class="fa-solid fa-hourglass-half mr-1.5"></i>Pending Review Queue</span>
+          <span class="font-mono bg-white px-2 py-0.5 rounded-md border border-accent-border" id="navPendingCount">{{ stats.pending_review }}</span>
+        </a>
+      </div>
+
+      <a href="/profile" class="rounded-3xl bg-ink text-paper p-5 hover:bg-stone-800 transition flex items-center justify-between gap-3 group shadow-sm">
+        <div>
+          <span class="text-[10px] font-mono uppercase tracking-wider text-amber-300 font-semibold">₹0 AUTO-DRAFT STUDIO</span>
+          <div class="font-bold text-sm mt-0.5">Upload CV PDF &amp; Auto-Write Cold Emails</div>
+        </div>
+        <div class="w-9 h-9 rounded-xl bg-white/10 group-hover:bg-accent flex items-center justify-center shrink-0 transition">
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 6 Domain Directory Tabs -->
+  <section class="mb-5">
+    <div class="flex items-center gap-2 overflow-x-auto pb-1">
+      <button onclick="setDomain('all')" id="dom-all" class="px-4 py-2.5 rounded-xl bg-ink text-paper text-xs font-bold whitespace-nowrap transition shadow-sm">
+        All Streams <span class="ml-1 font-mono opacity-75">({{ stats.total_active }})</span>
       </button>
       {% for key, dom in domains.items() %}
-      <button onclick="setDomain('{{ key }}')" id="dom-{{ key }}" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5">
-        <i class="fa-solid {{ dom.icon }} text-brand-600"></i>
+      <button onclick="setDomain('{{ key }}')" id="dom-{{ key }}" class="px-4 py-2.5 rounded-xl bg-white hover:border-ink text-ink border border-line text-xs font-semibold whitespace-nowrap transition flex items-center gap-2">
+        <i class="fa-solid {{ dom.icon }} text-accent"></i>
         <span>{{ dom.short }}</span>
-        <span class="font-mono text-[11px] text-slate-500">({{ stats.domain_counts.get(key, 0) }})</span>
+        <span class="font-mono text-[11px] text-muted">({{ stats.domain_counts.get(key, 0) }})</span>
       </button>
       {% endfor %}
     </div>
-  </div>
+  </section>
 
-  <!-- Filter, Search & Sort Bar -->
-  <div class="bg-white p-3.5 rounded-2xl border border-slate-200 card-shadow mb-5">
-    <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
-      <div class="flex flex-wrap items-center gap-2">
-        <!-- Region -->
-        <div class="flex items-center gap-1 p-1 bg-slate-100 rounded-xl text-xs font-semibold">
-          <button onclick="setRegion('all')" id="reg-all" class="px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm font-bold">All</button>
-          <button onclick="setRegion('India')" id="reg-India" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900">🇮🇳 India</button>
-          <button onclick="setRegion('Global')" id="reg-Global" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900">🌍 Global</button>
-          <button onclick="setRegion('Remote')" id="reg-Remote" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900">💻 Remote</button>
-        </div>
-
-        <!-- Opp Type -->
-        <div class="flex items-center gap-1 p-1 bg-slate-100 rounded-xl text-xs font-semibold">
-          <button onclick="setOppType('all')" id="type-all" class="px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm font-bold">All Types</button>
-          <button onclick="setOppType('Industry')" id="type-Industry" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900">Industry</button>
-          <button onclick="setOppType('Research')" id="type-Research" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900">Research</button>
-          <button onclick="setOppType('Fellowship')" id="type-Fellowship" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900">Fellowships</button>
-        </div>
+  <!-- Filter & Dual-View Toolbar -->
+  <section class="sheet rounded-2xl p-3 mb-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+    <div class="flex flex-wrap items-center gap-2">
+      <div class="flex items-center gap-1 p-1 bg-paper rounded-xl text-xs font-semibold border border-line">
+        <button onclick="setRegion('all')" id="reg-all" class="px-3 py-1.5 rounded-lg bg-white text-ink shadow-sm font-bold">All Regions</button>
+        <button onclick="setRegion('India')" id="reg-India" class="px-3 py-1.5 rounded-lg text-muted hover:text-ink">India</button>
+        <button onclick="setRegion('Global')" id="reg-Global" class="px-3 py-1.5 rounded-lg text-muted hover:text-ink">Global</button>
+        <button onclick="setRegion('Remote')" id="reg-Remote" class="px-3 py-1.5 rounded-lg text-muted hover:text-ink">Remote</button>
       </div>
 
-      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-1 lg:justify-end">
-        <div class="relative flex-1 max-w-sm">
-          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-          <input type="text" id="searchInput" oninput="debounceSearch()" placeholder="Search skills, institute, city, remote..." class="w-full pl-8 pr-7 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-brand-500 focus:bg-white">
-          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs px-1">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
-
-        <select id="sortFilter" onchange="loadFeed()" class="bg-slate-50 border border-slate-200 text-xs text-slate-700 font-semibold rounded-xl px-3 py-2 focus:outline-none focus:border-brand-500">
-          <option value="newest" selected>Sort: Newest &amp; Featured</option>
-          <option value="deadline">Sort: Closing Soonest</option>
-          <option value="oldest">Sort: Oldest First</option>
-        </select>
-
-        <a href="/tracker" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap">
-          <i class="fa-solid fa-hourglass-half"></i>
-          <span>Pending Review (<span id="navPendingCount">{{ stats.pending_review }}</span>)</span>
-        </a>
+      <div class="flex items-center gap-1 p-1 bg-paper rounded-xl text-xs font-semibold border border-line">
+        <button onclick="setOppType('all')" id="type-all" class="px-3 py-1.5 rounded-lg bg-white text-ink shadow-sm font-bold">All Types</button>
+        <button onclick="setOppType('Industry')" id="type-Industry" class="px-3 py-1.5 rounded-lg text-muted hover:text-ink">Industry</button>
+        <button onclick="setOppType('Research')" id="type-Research" class="px-3 py-1.5 rounded-lg text-muted hover:text-ink">Research</button>
+        <button onclick="setOppType('Fellowship')" id="type-Fellowship" class="px-3 py-1.5 rounded-lg text-muted hover:text-ink">Fellowships</button>
       </div>
     </div>
+
+    <div class="flex items-center justify-between lg:justify-end gap-2.5">
+      <span class="text-xs font-mono text-muted" id="feedSummary">Loading...</span>
+
+      <select id="sortFilter" onchange="loadFeed()" class="bg-paper border border-line text-xs text-ink font-semibold rounded-xl px-3 py-2 focus:outline-none focus:border-ink">
+        <option value="newest" selected>Sort: Newest</option>
+        <option value="deadline">Sort: Deadline</option>
+        <option value="oldest">Sort: Oldest</option>
+      </select>
+
+      <!-- Dual View Toggle: Editorial Cards vs Scannable Index Ledger -->
+      <div class="flex items-center gap-1 p-1 bg-paper rounded-xl border border-line text-xs font-semibold">
+        <button onclick="setViewMode('cards')" id="view-cards" class="px-2.5 py-1.5 rounded-lg bg-white text-ink shadow-sm" title="Editorial Card View">
+          <i class="fa-solid fa-grip"></i>
+        </button>
+        <button onclick="setViewMode('ledger')" id="view-ledger" class="px-2.5 py-1.5 rounded-lg text-muted hover:text-ink" title="Compact Ledger Index View">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feed Container -->
+  <div id="oppGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  <div id="oppLedger" class="hidden sheet rounded-3xl overflow-hidden divide-y divide-line"></div>
+
+  <div id="emptyState" class="hidden text-center py-16 sheet rounded-3xl">
+    <p class="font-serif text-2xl text-ink">No roles match those filters</p>
+    <p class="text-xs text-muted mt-1">Clear your search query or switch back to "All Streams".</p>
   </div>
 
-  <!-- Results Count -->
-  <div class="flex items-center justify-between text-xs text-slate-500 font-medium mb-4 px-1">
-    <span id="feedSummary">Loading verified opportunities...</span>
-    <span><i class="fa-solid fa-wand-magic-sparkles text-brand-600 mr-1"></i> Drafts reflect your <a href="/profile" class="text-brand-600 font-semibold hover:underline">saved CV profile</a> automatically</span>
-  </div>
-
-  <!-- Opportunities Grid -->
-  <div id="oppGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-
-  <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200">
-    <i class="fa-solid fa-magnifying-glass text-2xl text-slate-300 mb-2"></i>
-    <h3 class="text-base font-bold text-slate-800 font-display">No matching opportunities found</h3>
-    <p class="text-xs text-slate-500 mt-1">Try switching domains, clearing search keywords, or clicking "All".</p>
-  </div>
-
-  <!-- Dossier & Cold Email Modal -->
-  <div id="dossierModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-6">
-    <div class="bg-white border border-slate-200 max-w-3xl w-full max-h-[90vh] rounded-3xl flex flex-col overflow-hidden shadow-2xl">
-      <div class="px-6 py-4 border-b border-slate-100 bg-slate-50 flex items-center justify-between gap-4">
+  <!-- Editorial Dossier Modal -->
+  <div id="dossierModal" class="fixed inset-0 z-50 bg-ink/60 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white border border-line max-w-3xl w-full max-h-[90vh] rounded-3xl flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-6 py-4 border-b border-line bg-paper flex items-center justify-between gap-4">
         <div class="min-w-0">
-          <span class="text-[11px] font-mono font-bold uppercase text-brand-600" id="mMeta">Role Details</span>
-          <h3 class="text-lg font-bold text-slate-900 truncate font-display" id="mTitle">Role @ Org</h3>
+          <span class="text-[11px] font-mono font-semibold uppercase text-accent" id="mMeta">Role Details</span>
+          <h3 class="font-serif text-2xl text-ink truncate" id="mTitle">Role @ Org</h3>
         </div>
-        <button onclick="closeDossier()" class="w-9 h-9 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-600 flex items-center justify-center shrink-0">
+        <button onclick="closeDossier()" class="w-9 h-9 rounded-xl bg-white border border-line hover:border-ink text-muted flex items-center justify-center shrink-0">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
       <div class="p-6 overflow-y-auto space-y-5 text-xs sm:text-sm custom-scrollbar flex-1">
-        <div class="p-4 rounded-2xl bg-brand-50/70 border border-brand-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="p-4 rounded-2xl bg-paper border border-line flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <p class="font-bold text-slate-900 text-xs">Tailored dynamically from your Profile &amp; CV (₹0 cost)</p>
-            <p class="text-slate-600 text-xs">Update your CV or links once in <a href="/profile" class="text-brand-700 font-bold underline">CV Studio</a> and every role updates automatically.</p>
+            <p class="font-bold text-ink text-xs">Generated live from your saved CV &amp; Profile (₹0 cost)</p>
+            <p class="text-muted text-xs">Any edit in <a href="/profile" class="text-accent font-bold underline">CV Studio</a> updates this email automatically.</p>
           </div>
-          <button onclick="openGmail()" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold whitespace-nowrap shadow-sm flex items-center gap-1.5">
+          <button onclick="openGmail()" class="px-4 py-2 rounded-xl bg-accent hover:bg-accent-dark text-white text-xs font-bold whitespace-nowrap shadow-sm flex items-center gap-1.5">
             <i class="fa-solid fa-paper-plane"></i> Open in Gmail
           </button>
         </div>
 
         <div>
           <div class="flex items-center justify-between mb-1.5">
-            <span class="font-bold text-slate-800 text-xs uppercase tracking-wider">⚡ 2-Sentence Pitch Hook</span>
-            <button onclick="copyTextValue(document.getElementById('mHook').innerText, 'Copied 2-sentence hook!')" class="text-xs text-brand-600 font-semibold hover:underline">Copy Hook</button>
+            <span class="font-mono font-bold text-muted text-[11px] uppercase tracking-wider">2-Sentence Hook</span>
+            <button onclick="copyTextValue(document.getElementById('mHook').innerText, 'Copied 2-sentence hook!')" class="text-xs text-accent font-bold hover:underline">Copy Hook</button>
           </div>
-          <div id="mHook" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-slate-700 leading-relaxed whitespace-pre-wrap text-xs sm:text-sm"></div>
+          <div id="mHook" class="p-4 rounded-2xl bg-paper border border-line text-ink leading-relaxed whitespace-pre-wrap text-xs sm:text-sm"></div>
         </div>
 
         <div>
           <div class="flex items-center justify-between mb-1.5">
-            <span class="font-bold text-slate-800 text-xs uppercase tracking-wider">✉️ Cold Email Draft (Ready to Paste)</span>
-            <button onclick="copyTextValue(document.getElementById('mEmail').innerText, 'Copied full cold email!')" class="text-xs text-brand-600 font-semibold hover:underline">Copy Cold Email</button>
+            <span class="font-mono font-bold text-muted text-[11px] uppercase tracking-wider">Cold Email Draft</span>
+            <button onclick="copyTextValue(document.getElementById('mEmail').innerText, 'Copied cold email!')" class="text-xs text-accent font-bold hover:underline">Copy Email</button>
           </div>
-          <div id="mEmail" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-slate-700 leading-relaxed whitespace-pre-wrap font-mono text-xs"></div>
+          <div id="mEmail" class="p-4 rounded-2xl bg-paper border border-line text-ink leading-relaxed whitespace-pre-wrap font-mono text-xs"></div>
         </div>
 
         <div>
           <div class="flex items-center justify-between mb-1.5">
-            <span class="font-bold text-slate-800 text-xs uppercase tracking-wider">📄 Formal Motivation Letter</span>
-            <button onclick="copyTextValue(document.getElementById('mLetter').innerText, 'Copied motivation letter!')" class="text-xs text-brand-600 font-semibold hover:underline">Copy Letter</button>
+            <span class="font-mono font-bold text-muted text-[11px] uppercase tracking-wider">Formal Motivation Letter</span>
+            <button onclick="copyTextValue(document.getElementById('mLetter').innerText, 'Copied motivation letter!')" class="text-xs text-accent font-bold hover:underline">Copy Letter</button>
           </div>
-          <div id="mLetter" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-slate-700 leading-relaxed whitespace-pre-wrap text-xs"></div>
+          <div id="mLetter" class="p-4 rounded-2xl bg-paper border border-line text-ink leading-relaxed whitespace-pre-wrap text-xs"></div>
         </div>
       </div>
 
-      <div class="px-6 py-4 border-t border-slate-200 bg-white flex flex-wrap items-center justify-between gap-2">
-        <a id="mSeoLink" href="#" class="text-xs text-brand-600 font-semibold hover:underline">View Full SEO Opportunity Page →</a>
+      <div class="px-6 py-4 border-t border-line bg-white flex flex-wrap items-center justify-between gap-2">
+        <a id="mSeoLink" href="#" class="text-xs text-ink font-semibold hover:text-accent underline">Open Dedicated Role Page →</a>
         <div class="flex items-center gap-2">
-          <button onclick="markTrackerFromModal('Rejected')" class="px-3 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold">Reject</button>
-          <button onclick="markTrackerFromModal('Applied')" class="px-3 py-2 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold">Mark Applied</button>
-          <a id="mApplyUrl" href="#" target="_blank" rel="noopener noreferrer" onclick="onModalApply()" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold flex items-center gap-1.5">
+          <button onclick="markTrackerFromModal('Rejected')" class="px-3 py-2 rounded-xl border border-line hover:border-rose-400 text-muted hover:text-rose-700 text-xs font-semibold">Reject</button>
+          <button onclick="markTrackerFromModal('Applied')" class="px-3 py-2 rounded-xl bg-forest-soft text-forest border border-forest-border text-xs font-bold">Mark Applied</button>
+          <a id="mApplyUrl" href="#" target="_blank" rel="noopener noreferrer" onclick="onModalApply()" class="px-4 py-2 rounded-xl bg-ink hover:bg-stone-800 text-paper text-xs font-bold flex items-center gap-1.5">
             <span>Apply on Portal</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
           </a>
         </div>
@@ -176,19 +212,27 @@
   let curDomain = 'all';
   let curRegion = 'all';
   let curType = 'all';
+  let viewMode = 'cards';
   let searchTimer = null;
   let loadedOpps = [];
   let activeOpp = null;
 
   document.addEventListener('DOMContentLoaded', loadFeed);
 
+  function setViewMode(mode) {
+    viewMode = mode;
+    document.getElementById('view-cards').className = mode === 'cards' ? 'px-2.5 py-1.5 rounded-lg bg-white text-ink shadow-sm' : 'px-2.5 py-1.5 rounded-lg text-muted hover:text-ink';
+    document.getElementById('view-ledger').className = mode === 'ledger' ? 'px-2.5 py-1.5 rounded-lg bg-white text-ink shadow-sm' : 'px-2.5 py-1.5 rounded-lg text-muted hover:text-ink';
+    renderOpps(loadedOpps);
+  }
+
   function setDomain(dom) {
     curDomain = dom;
     document.querySelectorAll('[id^="dom-"]').forEach(btn => {
       const isSelected = btn.id === 'dom-' + dom;
       btn.className = isSelected
-        ? 'px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold whitespace-nowrap transition shadow-sm flex items-center gap-1.5'
-        : 'px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5';
+        ? 'px-4 py-2.5 rounded-xl bg-ink text-paper text-xs font-bold whitespace-nowrap transition shadow-sm flex items-center gap-2'
+        : 'px-4 py-2.5 rounded-xl bg-white hover:border-ink text-ink border border-line text-xs font-semibold whitespace-nowrap transition flex items-center gap-2';
     });
     loadFeed();
   }
@@ -197,8 +241,8 @@
     curRegion = reg;
     document.querySelectorAll('[id^="reg-"]').forEach(btn => {
       btn.className = btn.id === 'reg-' + reg
-        ? 'px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm font-bold'
-        : 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900';
+        ? 'px-3 py-1.5 rounded-lg bg-white text-ink shadow-sm font-bold'
+        : 'px-3 py-1.5 rounded-lg text-muted hover:text-ink';
     });
     loadFeed();
   }
@@ -207,8 +251,8 @@
     curType = t;
     document.querySelectorAll('[id^="type-"]').forEach(btn => {
       btn.className = btn.id === 'type-' + t
-        ? 'px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm font-bold'
-        : 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900';
+        ? 'px-3 py-1.5 rounded-lg bg-white text-ink shadow-sm font-bold'
+        : 'px-3 py-1.5 rounded-lg text-muted hover:text-ink';
     });
     loadFeed();
   }
@@ -237,74 +281,110 @@
       document.getElementById('heroSources').innerText = data.stats.sources_count;
       document.getElementById('navPendingCount').innerText = data.stats.pending_review;
     }
-    renderGrid(loadedOpps);
+    renderOpps(loadedOpps);
   }
 
-  function renderGrid(opps) {
+  function renderOpps(opps) {
     const grid = document.getElementById('oppGrid');
+    const ledger = document.getElementById('oppLedger');
     const empty = document.getElementById('emptyState');
-    document.getElementById('feedSummary').innerText = `Showing ${opps.length} verified paid opportunities`;
+    document.getElementById('feedSummary').innerText = `${opps.length} results`;
 
     if (!opps.length) {
       grid.innerHTML = '';
+      ledger.innerHTML = '';
+      grid.classList.add('hidden');
+      ledger.classList.add('hidden');
       empty.classList.remove('hidden');
       return;
     }
     empty.classList.add('hidden');
 
+    if (viewMode === 'ledger') {
+      grid.classList.add('hidden');
+      ledger.classList.remove('hidden');
+      ledger.innerHTML = opps.map(o => {
+        const domLabel = (o.domain_meta && o.domain_meta.short) || o.domain;
+        return `
+          <div class="p-4 sm:px-6 hover:bg-paper/60 transition flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2 text-[10px] font-mono uppercase tracking-wider text-muted mb-1">
+                <span class="font-bold text-accent">${domLabel}</span>
+                <span>•</span>
+                <span>${o.opp_type}</span>
+                <span>•</span>
+                <span>${o.region} (${o.source})</span>
+              </div>
+              <a href="/role/${o.id}" class="font-bold text-sm sm:text-base text-ink hover:text-accent transition truncate block">${o.title}</a>
+              <div class="text-xs text-muted mt-0.5">${o.organization} — ${o.location}</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <span class="px-2.5 py-1 rounded-lg bg-forest-soft text-forest border border-forest-border font-mono text-[11px] font-semibold">${o.stipend}</span>
+              <button onclick="openDossier(${o.id})" class="px-3 py-1.5 rounded-xl bg-paper hover:bg-white border border-line text-ink text-xs font-semibold">Cold Email</button>
+              <a href="${o.url}" target="_blank" rel="noopener noreferrer" onclick="onCardApply(${o.id})" class="px-3.5 py-1.5 rounded-xl bg-ink hover:bg-stone-800 text-paper text-xs font-bold">Apply ↗</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+      return;
+    }
+
+    ledger.classList.add('hidden');
+    grid.classList.remove('hidden');
     grid.innerHTML = opps.map(o => {
       const domLabel = (o.domain_meta && o.domain_meta.short) || o.domain;
-      const regBadge = o.region === 'India'
-        ? '<span class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-mono font-semibold">🇮🇳 India</span>'
-        : '<span class="px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200 text-[10px] font-mono font-semibold">🌍 Global</span>';
-      const newBadge = o.is_new ? '<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">NEW</span>' : '';
-      const typeBadge = `<span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-semibold">${o.opp_type}</span>`;
+      const typeTag = o.opp_type !== 'Industry'
+        ? `<span class="px-2 py-0.5 rounded bg-accent-soft text-accent-dark border border-accent-border font-mono text-[10px] font-semibold">${o.opp_type.toUpperCase()}</span>`
+        : '';
 
       return `
-        <div class="rounded-2xl bg-white border border-slate-200 p-5 flex flex-col justify-between card-shadow">
+        <article class="sheet sheet-interactive rounded-2xl p-5 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-1.5 mb-2.5 flex-wrap">
-              <div class="flex items-center gap-1.5">
-                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-800 border border-slate-200 text-[11px] font-bold">${domLabel}</span>
-                ${typeBadge}
-                ${newBadge}
+            <!-- Editorial Top Metadata Line -->
+            <div class="flex items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-wider text-muted pb-3 border-b border-line/70">
+              <div class="flex items-center gap-1.5 truncate">
+                <span class="font-bold text-ink">${domLabel}</span>
+                ${typeTag}
               </div>
-              <div class="flex items-center gap-1.5">
-                ${regBadge}
-                <span class="text-[10px] font-mono text-slate-500 bg-slate-50 px-2 py-0.5 rounded border border-slate-200">${o.source}</span>
-              </div>
+              <span class="shrink-0">${o.region === 'India' ? 'IN' : 'GLOBAL'} • ${o.source}</span>
             </div>
 
-            <a href="/role/${o.id}" class="font-bold text-base text-slate-900 font-display leading-snug hover:text-brand-600 transition line-clamp-2 block">
-              ${o.title}
-            </a>
-            <p class="text-xs font-semibold text-slate-500 mt-1">${o.organization}</p>
-
-            <div class="flex flex-wrap gap-1.5 mt-3 text-[11px]">
-              <span class="bg-slate-50 text-slate-600 px-2.5 py-1 rounded-lg border border-slate-200"><i class="fa-solid fa-location-dot text-slate-400 mr-1"></i>${o.location}</span>
-              <span class="bg-emerald-50 text-emerald-700 font-bold px-2.5 py-1 rounded-lg border border-emerald-200"><i class="fa-solid fa-coins mr-1"></i>${o.stipend}</span>
+            <!-- Title & Organization -->
+            <div class="mt-3.5">
+              <a href="/role/${o.id}" class="font-bold text-base text-ink leading-snug hover:text-accent transition line-clamp-2 block">
+                ${o.title}
+              </a>
+              <p class="text-xs font-semibold text-muted mt-1">${o.organization}</p>
             </div>
 
-            <p class="mt-3 text-xs text-slate-600 line-clamp-2 leading-relaxed">${o.description || o.eligibility}</p>
+            <!-- Crisp Location + Stipend Row -->
+            <div class="mt-3.5 flex flex-wrap items-center gap-2 text-[11px]">
+              <span class="text-muted font-medium"><i class="fa-solid fa-location-dot mr-1 text-stone-400"></i>${o.location}</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-forest-soft text-forest border border-forest-border font-mono font-semibold">${o.stipend}</span>
+            </div>
+
+            <p class="mt-3 text-xs text-muted line-clamp-2 leading-relaxed">${o.description || o.eligibility}</p>
           </div>
 
-          <div class="mt-4 pt-3.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+          <!-- Minimal Footer Actions -->
+          <div class="mt-5 pt-3.5 border-t border-line/70 flex items-center justify-between gap-2">
             <div class="flex items-center gap-1.5">
-              <button onclick="openDossier(${o.id})" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold border border-slate-200 flex items-center gap-1.5">
-                <i class="fa-solid fa-envelope-open-text text-brand-600"></i> Cold Email
+              <button onclick="openDossier(${o.id})" class="px-3 py-1.5 rounded-xl bg-paper hover:bg-stone-200/70 text-ink text-xs font-semibold border border-line flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-envelope-open-text text-accent"></i> Cold Email
               </button>
-              <button onclick="shareWhatsApp(${o.id})" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold border border-emerald-200" title="Share on WhatsApp">
-                <i class="fa-brands fa-whatsapp"></i>
+              <button onclick="shareWhatsApp(${o.id})" class="w-8 h-8 rounded-xl bg-paper hover:bg-forest-soft text-muted hover:text-forest border border-line flex items-center justify-center transition" title="Share on WhatsApp">
+                <i class="fa-brands fa-whatsapp text-xs"></i>
               </button>
-              <button onclick="setTrackerStatus(${o.id}, 'Rejected')" class="px-2.5 py-1.5 rounded-xl border border-slate-200 hover:border-rose-300 hover:bg-rose-50 text-slate-500 hover:text-rose-600 text-xs font-semibold" title="Dismiss role">
-                <i class="fa-solid fa-xmark"></i>
+              <button onclick="setTrackerStatus(${o.id}, 'Rejected')" class="w-8 h-8 rounded-xl bg-paper hover:bg-rose-50 text-muted hover:text-rose-700 border border-line flex items-center justify-center transition" title="Dismiss role">
+                <i class="fa-solid fa-xmark text-xs"></i>
               </button>
             </div>
-            <a href="${o.url}" target="_blank" rel="noopener noreferrer" onclick="onCardApply(${o.id})" class="px-3.5 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm">
+
+            <a href="${o.url}" target="_blank" rel="noopener noreferrer" onclick="onCardApply(${o.id})" class="px-3.5 py-1.5 rounded-xl bg-ink hover:bg-accent text-paper font-bold text-xs flex items-center gap-1.5 transition">
               <span>Apply</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
             </a>
           </div>
-        </div>
+        </article>
       `;
     }).join('');
   }
@@ -315,7 +395,7 @@
     activeOpp = data.opportunity;
     const pkt = data.packet;
 
-    document.getElementById('mTitle').innerText = `${activeOpp.title} @ ${activeOpp.organization}`;
+    document.getElementById('mTitle').innerText = `${activeOpp.title} — ${activeOpp.organization}`;
     document.getElementById('mMeta').innerText = `${activeOpp.domain_meta.label} • ${activeOpp.opp_type} • ${activeOpp.source}`;
     document.getElementById('mHook').innerText = pkt.hook_pitch;
     document.getElementById('mEmail').innerText = pkt.cold_email;
@@ -335,17 +415,17 @@
     const subj = `Application for ${activeOpp.title}`;
     const body = document.getElementById('mEmail').innerText;
     window.open(`https://mail.google.com/mail/?view=cm&fs=1&su=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`, '_blank');
-    setTrackerStatus(activeOpp.id, 'Pending Review', 'Opened Gmail draft — confirm in Pending Review once sent!');
+    setTrackerStatus(activeOpp.id, 'Pending Review', 'Opened Gmail draft — confirm in Pipeline Tracker once sent!');
     closeDossier();
   }
 
   function onCardApply(id) {
-    setTrackerStatus(id, 'Pending Review', 'Opened portal! Moved to Pending Review to confirm.');
+    setTrackerStatus(id, 'Pending Review', 'Opened portal! Moved to Pending Review.');
   }
 
   function onModalApply() {
     if (activeOpp) {
-      setTrackerStatus(activeOpp.id, 'Pending Review', 'Opened portal! Moved to Pending Review to confirm.');
+      setTrackerStatus(activeOpp.id, 'Pending Review', 'Opened portal! Moved to Pending Review.');
       closeDossier();
     }
   }
@@ -371,24 +451,24 @@
     const o = loadedOpps.find(x => x.id === id);
     if (!o) return;
     const shareUrl = `${window.location.origin}/role/${o.id}`;
-    const msg = `*${o.title}* @ ${o.organization}\n💰 ${o.stipend}\n📍 ${o.location}\n\nApply & generate a free CV-tailored cold email here:\n${shareUrl}`;
+    const msg = `*${o.title}* @ ${o.organization}\nStipend: ${o.stipend}\nLocation: ${o.location}\n\nApply & generate a free CV-tailored cold email:\n${shareUrl}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
   }
 
   async function runLiveScout() {
     const btn = document.getElementById('btnScoutNow');
     btn.disabled = true;
-    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Scouting 15+ Sources...</span>';
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Updating...</span>';
     try {
       const res = await fetch('/api/scout/trigger', { method: 'POST' });
       const data = await res.json();
-      showToast(`Scouted! +${data.added} new, ${data.updated} refreshed (${data.skipped_spam} unpaid spam blocked)`);
+      showToast(`Refreshed: +${data.added} new, ${data.updated} updated (${data.skipped_spam} unpaid blocked)`);
       loadFeed();
     } catch (e) {
-      showToast('Error refreshing sources');
+      showToast('Error refreshing feeds');
     } finally {
       btn.disabled = false;
-      btn.innerHTML = '<i class="fa-solid fa-bolt"></i><span>Refresh Live Feeds</span>';
+      btn.innerHTML = '<i class="fa-solid fa-rotate"></i><span>Refresh Live Feeds</span>';
     }
   }
 </script>
