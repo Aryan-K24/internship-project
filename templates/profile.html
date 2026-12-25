@@ -35,33 +35,33 @@
     </div>
 
     <!-- Step 2: Editable Master Profile -->
-    <form action="/profile/save" method="POST" class="sheet rounded-3xl p-6 space-y-4 text-xs">
-      <div class="flex items-center justify-between border-b border-line pb-3">
+    <form action="/profile/save" method="POST" onsubmit="syncHighlightsField()" class="sheet rounded-3xl p-6 sm:p-8 space-y-6 text-[13px]">
+      <div class="flex items-center justify-between border-b border-line pb-3.5">
         <span class="text-xs font-mono font-bold text-ink uppercase">Step 02 — Refine Details &amp; Proof Links</span>
         <span class="text-[11px] text-muted">Auto-reflects on save</span>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label class="font-semibold text-ink block mb-1">Full Name</label>
+          <label class="text-xs font-semibold text-ink block mb-1.5">Full Name</label>
           <input type="text" name="full_name" value="{{ profile.full_name }}" required class="w-full px-3.5 py-2.5 rounded-xl bg-paper border border-line focus:outline-none focus:border-ink focus:bg-white">
         </div>
         <div>
-          <label class="font-semibold text-ink block mb-1">Contact Email</label>
+          <label class="text-xs font-semibold text-ink block mb-1.5">Contact Email</label>
           <input type="email" name="email" value="{{ profile.email }}" class="w-full px-3.5 py-2.5 rounded-xl bg-paper border border-line focus:outline-none focus:border-ink focus:bg-white">
         </div>
         <div>
-          <label class="font-semibold text-ink block mb-1">College / University</label>
+          <label class="text-xs font-semibold text-ink block mb-1.5">College / University</label>
           <input type="text" name="college" value="{{ profile.college }}" placeholder="e.g. RV University / SRCC / Symbiosis" class="w-full px-3.5 py-2.5 rounded-xl bg-paper border border-line focus:outline-none focus:border-ink focus:bg-white">
         </div>
         <div>
-          <label class="font-semibold text-ink block mb-1">Degree &amp; Year</label>
+          <label class="text-xs font-semibold text-ink block mb-1.5">Degree &amp; Year</label>
           <input type="text" name="degree_year" value="{{ profile.degree_year }}" placeholder="e.g. 2nd Year B.Tech / B.Com / B.A. Film" class="w-full px-3.5 py-2.5 rounded-xl bg-paper border border-line focus:outline-none focus:border-ink focus:bg-white">
         </div>
       </div>
 
       <div>
-        <label class="font-semibold text-ink block mb-1">Primary Stream</label>
+        <label class="text-xs font-semibold text-ink block mb-1.5">Primary Stream</label>
         <select name="primary_domain" class="w-full px-3.5 py-2.5 rounded-xl bg-paper border border-line focus:outline-none focus:border-ink focus:bg-white font-semibold">
           {% for key, dom in domains.items() %}
           <option value="{{ key }}" {{ 'selected' if profile.primary_domain == key else '' }}>{{ dom.label }}</option>
@@ -69,45 +69,68 @@
         </select>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label class="font-semibold text-ink block mb-1">Work Sample / Showreel / App / Blog</label>
+          <label class="text-xs font-semibold text-ink block mb-1.5">Work Sample / Showreel / App / Blog</label>
           <input type="text" name="work_sample_url" value="{{ profile.work_sample_url }}" placeholder="YouTube / Behance / Medium / Play Store" class="w-full px-3.5 py-2.5 rounded-xl bg-paper border border-line focus:outline-none focus:border-ink focus:bg-white">
         </div>
         <div>
-          <label class="font-semibold text-ink block mb-1">Portfolio Website</label>
+          <label class="text-xs font-semibold text-ink block mb-1.5">Portfolio Website</label>
           <input type="text" name="portfolio_url" value="{{ profile.portfolio_url }}" placeholder="https://yourportfolio.com" class="w-full px-3.5 py-2.5 rounded-xl bg-paper border border-line focus:outline-none focus:border-ink focus:bg-white">
         </div>
         <div>
-          <label class="font-semibold text-ink block mb-1">GitHub / Repo</label>
+          <label class="text-xs font-semibold text-ink block mb-1.5">GitHub / Repo</label>
           <input type="text" name="github_url" value="{{ profile.github_url }}" placeholder="https://github.com/username" class="w-full px-3.5 py-2.5 rounded-xl bg-paper border border-line focus:outline-none focus:border-ink focus:bg-white">
         </div>
         <div>
-          <label class="font-semibold text-ink block mb-1">LinkedIn</label>
+          <label class="text-xs font-semibold text-ink block mb-1.5">LinkedIn</label>
           <input type="text" name="linkedin_url" value="{{ profile.linkedin_url }}" placeholder="https://linkedin.com/in/..." class="w-full px-3.5 py-2.5 rounded-xl bg-paper border border-line focus:outline-none focus:border-ink focus:bg-white">
         </div>
       </div>
 
       <div>
-        <label class="font-semibold text-ink block mb-1">Skills &amp; Tools (comma-separated)</label>
-        <input type="text" name="skills" value="{{ profile.skills | join(', ') }}" class="w-full px-3.5 py-2.5 rounded-xl bg-paper border border-line focus:outline-none focus:border-ink focus:bg-white">
+        <label class="text-xs font-semibold text-ink block mb-1.5">Skills &amp; Tools (comma-separated)</label>
+        <input type="text" name="skills" value="{{ profile.skills | join(', ') }}" class="w-full px-3.5 py-2.5 rounded-xl bg-paper border border-line focus:outline-none focus:border-ink focus:bg-white leading-relaxed">
       </div>
 
-      <div>
-        <label class="font-semibold text-ink block mb-1">Key Highlights / Projects / Filmography / Articles (one per line)</label>
-        <textarea name="highlights" rows="4" class="w-full px-3.5 py-2.5 rounded-xl bg-paper border border-line focus:outline-none focus:border-ink focus:bg-white">{{ profile.highlights | join('\n') }}</textarea>
+      <div class="pt-1">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div>
+            <label class="text-xs font-semibold text-ink block">Key Highlights / Projects / Filmography / Articles</label>
+            <p class="text-[11px] text-muted mt-0.5">Each card appears as a separate bullet in your cold emails and motivation letters.</p>
+          </div>
+          <button type="button" onclick="addHighlightCard()" class="px-3 py-1.5 rounded-xl bg-paper hover:bg-white border border-line hover:border-ink text-ink text-xs font-semibold whitespace-nowrap transition">
+            <i class="fa-solid fa-plus mr-1 text-accent"></i> Add Item
+          </button>
+        </div>
+
+        <input type="hidden" name="highlights" id="highlightsHidden" value="{{ profile.highlights | join('\n') }}">
+
+        <div id="highlightsList" class="space-y-3.5">
+          {% for h in (profile.highlights if profile.highlights else ['']) %}
+          <div class="highlight-card p-4 rounded-2xl bg-paper/80 border border-line hover:border-stone-400 transition space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="highlight-num text-[11px] font-mono font-bold uppercase tracking-wider text-accent">Project / Highlight {{ '%02d' % loop.index }}</span>
+              <button type="button" onclick="removeHighlightCard(this)" title="Remove item" class="text-[11px] font-semibold text-muted hover:text-rose-700 px-2 py-0.5 rounded-lg hover:bg-white transition">
+                <i class="fa-solid fa-trash-can mr-1"></i> Remove
+              </button>
+            </div>
+            <textarea rows="2" oninput="autoResizeHighlight(this); syncHighlightsField()" placeholder="Project Title: One clear 1–2 sentence outcome with metrics or stack..." class="highlight-input w-full px-3.5 py-2.5 rounded-xl bg-white border border-line focus:outline-none focus:border-ink text-[13px] leading-relaxed text-ink resize-none overflow-hidden">{{ h }}</textarea>
+          </div>
+          {% endfor %}
+        </div>
       </div>
 
-      <details class="p-3.5 rounded-2xl bg-paper border border-line">
-        <summary class="cursor-pointer font-bold text-ink">Customize Master Email / Pitch Template (Optional)</summary>
-        <p class="text-[11px] text-muted mt-1 mb-2">Variables: <code>{name}</code>, <code>{college}</code>, <code>{degree_year}</code>, <code>{role}</code>, <code>{company}</code>, <code>{highlights}</code>, <code>{skills}</code>, <code>{links}</code></p>
-        <div class="space-y-2.5">
-          <textarea name="custom_pitch_template" rows="2" placeholder="Optional custom 2-sentence hook..." class="w-full px-3 py-2 rounded-xl bg-white border border-line">{{ profile.custom_pitch_template }}</textarea>
-          <textarea name="custom_email_template" rows="5" placeholder="Optional custom cold email template..." class="w-full px-3 py-2 rounded-xl bg-white border border-line font-mono text-[11px]">{{ profile.custom_email_template }}</textarea>
+      <details class="p-4 rounded-2xl bg-paper border border-line">
+        <summary class="cursor-pointer font-bold text-xs text-ink">Customize Master Email / Pitch Template (Optional)</summary>
+        <p class="text-[11px] text-muted mt-1.5 mb-3">Variables: <code>{name}</code>, <code>{college}</code>, <code>{degree_year}</code>, <code>{role}</code>, <code>{company}</code>, <code>{highlights}</code>, <code>{skills}</code>, <code>{links}</code></p>
+        <div class="space-y-3">
+          <textarea name="custom_pitch_template" rows="2" placeholder="Optional custom 2-sentence hook..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-line text-[13px] leading-relaxed">{{ profile.custom_pitch_template }}</textarea>
+          <textarea name="custom_email_template" rows="5" placeholder="Optional custom cold email template..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-line font-mono text-xs leading-relaxed">{{ profile.custom_email_template }}</textarea>
         </div>
       </details>
 
-      <button type="submit" class="w-full py-3 rounded-xl bg-ink hover:bg-stone-800 text-paper font-bold text-xs shadow-sm transition">
+      <button type="submit" class="w-full py-3.5 rounded-xl bg-ink hover:bg-stone-800 text-paper font-bold text-xs shadow-sm transition">
         Save Profile &amp; Sync All Drafts
       </button>
     </form>
@@ -130,21 +153,21 @@
         </select>
       </div>
 
-      <div class="p-5 space-y-4 text-xs">
+      <div class="p-5 sm:p-6 space-y-5 text-xs">
         <div>
-          <div class="flex justify-between font-mono text-[10px] uppercase text-muted font-bold mb-1">
+          <div class="flex justify-between font-mono text-[10px] uppercase text-muted font-bold mb-1.5">
             <span>2-Sentence Pitch Hook</span>
             <button onclick="copyTextValue(document.getElementById('prevHook').innerText, 'Copied hook!')" class="text-accent hover:underline">Copy</button>
           </div>
-          <div id="prevHook" class="p-3.5 rounded-2xl bg-paper border border-line text-ink leading-relaxed whitespace-pre-wrap">{{ preview.hook_pitch }}</div>
+          <div id="prevHook" class="p-4 rounded-2xl bg-paper border border-line text-ink text-[13px] leading-relaxed whitespace-pre-wrap">{{ preview.hook_pitch }}</div>
         </div>
 
         <div>
-          <div class="flex justify-between font-mono text-[10px] uppercase text-muted font-bold mb-1">
+          <div class="flex justify-between font-mono text-[10px] uppercase text-muted font-bold mb-1.5">
             <span>Gmail-Ready Cold Email</span>
             <button onclick="copyTextValue(document.getElementById('prevEmail').innerText, 'Copied cold email!')" class="text-accent hover:underline">Copy</button>
           </div>
-          <div id="prevEmail" class="p-4 rounded-2xl bg-paper border border-line text-ink font-mono text-[11px] leading-relaxed whitespace-pre-wrap max-h-[380px] overflow-y-auto custom-scrollbar">{{ preview.cold_email }}</div>
+          <div id="prevEmail" class="p-4 sm:p-5 rounded-2xl bg-paper border border-line text-ink font-mono text-[11.5px] leading-relaxed whitespace-pre-wrap max-h-[480px] overflow-y-auto custom-scrollbar">{{ preview.cold_email }}</div>
         </div>
       </div>
     </div>
@@ -154,6 +177,72 @@
 
 {% block scripts %}
 <script>
+  function autoResizeHighlight(el) {
+    el.style.height = 'auto';
+    el.style.height = Math.max(el.scrollHeight, 64) + 'px';
+  }
+
+  function syncHighlightsField() {
+    const inputs = document.querySelectorAll('#highlightsList .highlight-input');
+    const lines = Array.from(inputs)
+      .map((el) => el.value.replace(/\r?\n+/g, ' ').trim())
+      .filter(Boolean);
+    const hidden = document.getElementById('highlightsHidden');
+    if (hidden) hidden.value = lines.join('\n');
+  }
+
+  function renumberHighlights() {
+    document.querySelectorAll('#highlightsList .highlight-card').forEach((card, idx) => {
+      const badge = card.querySelector('.highlight-num');
+      if (badge) badge.textContent = 'Project / Highlight ' + String(idx + 1).padStart(2, '0');
+    });
+  }
+
+  function addHighlightCard() {
+    const list = document.getElementById('highlightsList');
+    const card = document.createElement('div');
+    card.className = 'highlight-card p-4 rounded-2xl bg-paper/80 border border-line hover:border-stone-400 transition space-y-2.5';
+    card.innerHTML = `
+      <div class="flex items-center justify-between gap-2">
+        <span class="highlight-num text-[11px] font-mono font-bold uppercase tracking-wider text-accent"></span>
+        <button type="button" onclick="removeHighlightCard(this)" title="Remove item" class="text-[11px] font-semibold text-muted hover:text-rose-700 px-2 py-0.5 rounded-lg hover:bg-white transition">
+          <i class="fa-solid fa-trash-can mr-1"></i> Remove
+        </button>
+      </div>
+      <textarea rows="2" oninput="autoResizeHighlight(this); syncHighlightsField()" placeholder="Project Title: One clear 1–2 sentence outcome with metrics or stack..." class="highlight-input w-full px-3.5 py-2.5 rounded-xl bg-white border border-line focus:outline-none focus:border-ink text-[13px] leading-relaxed text-ink resize-none overflow-hidden"></textarea>
+    `;
+    list.appendChild(card);
+    renumberHighlights();
+    const ta = card.querySelector('textarea');
+    autoResizeHighlight(ta);
+    ta.focus();
+  }
+
+  function removeHighlightCard(btn) {
+    const list = document.getElementById('highlightsList');
+    const cards = list.querySelectorAll('.highlight-card');
+    if (cards.length <= 1) {
+      const ta = cards[0].querySelector('textarea');
+      ta.value = '';
+      autoResizeHighlight(ta);
+      syncHighlightsField();
+      return;
+    }
+    btn.closest('.highlight-card').remove();
+    renumberHighlights();
+    syncHighlightsField();
+  }
+
+  function initHighlightCards() {
+    document.querySelectorAll('#highlightsList .highlight-input').forEach(autoResizeHighlight);
+    syncHighlightsField();
+  }
+
+  window.addEventListener('DOMContentLoaded', initHighlightCards);
+  window.addEventListener('resize', () => {
+    document.querySelectorAll('#highlightsList .highlight-input').forEach(autoResizeHighlight);
+  });
+
   async function refreshPreview() {
     const dom = document.getElementById('previewDomain').value;
     const res = await fetch('/api/profile/preview?domain=' + encodeURIComponent(dom));
