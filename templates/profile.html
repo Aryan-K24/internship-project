@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% block title %}CV &amp; Auto-Reflecting Cold-Email Studio — OpportunityAtlas{% endblock %}
+
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+  <!-- Left Column: Upload CV + Editable Profile -->
+  <div class="lg:col-span-7 space-y-6">
+    <!-- ₹0 PDF CV Upload Box -->
+    <div class="bg-white rounded-3xl border border-slate-200 p-6 card-shadow">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-mono font-bold">₹0 DETERMINISTIC PDF PARSER</span>
+          <h1 class="text-xl font-extrabold text-slate-900 font-display mt-2">Upload Your CV Once — Auto-Reflects Everywhere</h1>
+          <p class="text-xs text-slate-500 mt-1">
+            Reads your PDF once, extracts your projects/work, links, college &amp; skills, and auto-updates every cold email across all 6 domains.
+            {% if profile.cv_filename %}
+              <span class="text-emerald-700 font-semibold block mt-1"><i class="fa-solid fa-file-pdf mr-1"></i>Last uploaded: {{ profile.cv_filename }}</span>
+            {% endif %}
+          </p>
+        </div>
+      </div>
+
+      <form action="/profile/upload-cv" method="POST" enctype="multipart/form-data" class="mt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <input type="file" name="cv_file" accept=".pdf" required class="flex-1 text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 bg-slate-50 border border-slate-200 rounded-xl p-1.5">
+        <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-sm whitespace-nowrap">
+          <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i> Extract &amp; Auto-Fill CV
+        </button>
+      </form>
+      {% if message %}
+        <div class="mt-3 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+          <i class="fa-solid fa-circle-check mr-1"></i> {{ message }}
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Editable Master Profile Form -->
+    <form action="/profile/save" method="POST" class="bg-white rounded-3xl border border-slate-200 p-6 card-shadow space-y-4 text-xs">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h2 class="text-base font-bold text-slate-900 font-display">Edit Your Master Profile &amp; Links</h2>
+        <span class="text-[11px] text-slate-400">Any save updates all cold emails instantly</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Full Name</label>
+          <input type="text" name="full_name" value="{{ profile.full_name }}" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand-500">
+        </div>
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Contact Email (for signature)</label>
+          <input type="email" name="email" value="{{ profile.email }}" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand-500">
+        </div>
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">College / University</label>
+          <input type="text" name="college" value="{{ profile.college }}" placeholder="e.g. RV University / Delhi University" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand-500">
+        </div>
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Degree &amp; Year</label>
+          <input type="text" name="degree_year" value="{{ profile.degree_year }}" placeholder="e.g. 2nd Year B.Tech / B.Com / B.A. Media" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand-500">
+        </div>
+      </div>
+
+      <div>
+        <label class="font-semibold text-slate-700 block mb-1">Primary Domain</label>
+        <select name="primary_domain" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand-500">
+          {% for key, dom in domains.items() %}
+          <option value="{{ key }}" {{ 'selected' if profile.primary_domain == key else '' }}>{{ dom.label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Featured Work / Showreel / App / Blog Link</label>
+          <input type="text" name="work_sample_url" value="{{ profile.work_sample_url }}" placeholder="YouTube Showreel / Behance / Medium / Play Store" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand-500">
+        </div>
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">Portfolio Website</label>
+          <input type="text" name="portfolio_url" value="{{ profile.portfolio_url }}" placeholder="https://yourportfolio.com" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand-500">
+        </div>
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">GitHub / Technical Repo</label>
+          <input type="text" name="github_url" value="{{ profile.github_url }}" placeholder="https://github.com/username" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand-500">
+        </div>
+        <div>
+          <label class="font-semibold text-slate-700 block mb-1">LinkedIn</label>
+          <input type="text" name="linkedin_url" value="{{ profile.linkedin_url }}" placeholder="https://linkedin.com/in/..." class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand-500">
+        </div>
+      </div>
+
+      <div>
+        <label class="font-semibold text-slate-700 block mb-1">Skills &amp; Tools (comma-separated)</label>
+        <input type="text" name="skills" value="{{ profile.skills | join(', ') }}" placeholder="e.g. Premiere Pro, DaVinci Resolve, Storytelling OR Excel, Financial Modeling" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand-500">
+      </div>
+
+      <div>
+        <label class="font-semibold text-slate-700 block mb-1">Top Work Highlights / Projects / Filmography / Articles (one per line)</label>
+        <textarea name="highlights" rows="4" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand-500 font-sans">{{ profile.highlights | join('\n') }}</textarea>
+      </div>
+
+      <details class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+        <summary class="cursor-pointer font-bold text-slate-700">Advanced: Override Master Pitch / Cold Email Template (Optional)</summary>
+        <p class="text-[11px] text-slate-500 mt-1 mb-2">Leave blank for automatic domain-tailored drafts. Placeholders supported: <code>{name}</code>, <code>{college}</code>, <code>{degree_year}</code>, <code>{role}</code>, <code>{company}</code>, <code>{highlights}</code>, <code>{skills}</code>, <code>{links}</code></p>
+        <div class="space-y-2.5">
+          <div>
+            <label class="font-semibold text-slate-600 block mb-1">Custom 2-Sentence Pitch Template</label>
+            <textarea name="custom_pitch_template" rows="2" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200">{{ profile.custom_pitch_template }}</textarea>
+          </div>
+          <div>
+            <label class="font-semibold text-slate-600 block mb-1">Custom Cold Email Template</label>
+            <textarea name="custom_email_template" rows="5" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 font-mono text-[11px]">{{ profile.custom_email_template }}</textarea>
+          </div>
+        </div>
+      </details>
+
+      <button type="submit" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-md transition">
+        <i class="fa-solid fa-floppy-disk mr-1.5"></i> Save Profile &amp; Auto-Reflect Across All Opportunities
+      </button>
+    </form>
+  </div>
+
+  <!-- Right Column: Live Auto-Reflecting Preview -->
+  <div class="lg:col-span-5 space-y-5">
+    <div class="bg-white rounded-3xl border border-slate-200 p-6 card-shadow sticky top-24">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div>
+          <span class="text-[10px] font-mono font-bold uppercase text-brand-600">LIVE AUTO-REFLECT PREVIEW</span>
+          <h2 class="text-base font-bold text-slate-900 font-display">How Your Cold Email Looks</h2>
+        </div>
+        <select id="previewDomain" onchange="refreshPreview()" class="bg-slate-50 border border-slate-200 text-xs font-semibold rounded-xl px-2.5 py-1.5">
+          {% for key, dom in domains.items() %}
+          <option value="{{ key }}" {{ 'selected' if profile.primary_domain == key else '' }}>{{ dom.short }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <div class="flex justify-between font-bold text-slate-700 mb-1">
+            <span>2-Sentence Hook</span>
+            <button onclick="copyTextValue(document.getElementById('prevHook').innerText, 'Copied hook!')" class="text-brand-600 hover:underline">Copy</button>
+          </div>
+          <div id="prevHook" class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-slate-700 leading-relaxed whitespace-pre-wrap">{{ preview.hook_pitch }}</div>
+        </div>
+
+        <div>
+          <div class="flex justify-between font-bold text-slate-700 mb-1">
+            <span>Full Cold Email</span>
+            <button onclick="copyTextValue(document.getElementById('prevEmail').innerText, 'Copied cold email!')" class="text-brand-600 hover:underline">Copy</button>
+          </div>
+          <div id="prevEmail" class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-slate-700 font-mono text-[11px] leading-relaxed whitespace-pre-wrap max-h-[380px] overflow-y-auto custom-scrollbar">{{ preview.cold_email }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  async function refreshPreview() {
+    const dom = document.getElementById('previewDomain').value;
+    const res = await fetch('/api/profile/preview?domain=' + encodeURIComponent(dom));
+    const data = await res.json();
+    document.getElementById('prevHook').innerText = data.hook_pitch;
+    document.getElementById('prevEmail').innerText = data.cold_email;
+  }
+</script>
+{% endblock %}

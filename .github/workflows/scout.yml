@@ -1,0 +1,19 @@
+name: Automated Multi-Domain Opportunity Scout
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run Wave 1 Multi-Domain Scout & Dead-Link Cleanup
+        run: python -m sources.runner

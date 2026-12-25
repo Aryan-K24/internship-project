@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.venv/
+venv/
+env/
+.Python
+
+# Local SQLite database & uploaded CVs (never commit user data!)
+*.db
+*.sqlite3
+uploads/
+
+# Environment & Secrets
+.env
+.env.*
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+.vercel
