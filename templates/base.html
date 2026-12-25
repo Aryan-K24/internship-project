@@ -29,8 +29,8 @@
             }
           },
           fontFamily: {
-            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', '"Inter"', 'system-ui', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace']
           }
         }
@@ -40,7 +40,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <style>
     body {
       background-color: #F6F4EF;
@@ -76,13 +76,13 @@
   <header class="sticky top-0 z-40 bg-paper/92 backdrop-blur-md border-b border-line px-4 sm:px-8 py-3.5">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
       <a href="/" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-xl bg-ink text-paper flex items-center justify-center font-serif text-xl italic tracking-tight shadow-sm group-hover:bg-accent transition-colors">
-          Oa
+        <div class="w-10 h-10 rounded-xl bg-ink text-paper flex items-center justify-center font-display font-bold text-base tracking-tight shadow-sm group-hover:bg-accent transition-colors">
+          OA
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <span class="font-serif text-2xl leading-none tracking-tight text-ink">
-              Opportunity<span class="italic text-accent">Atlas</span>
+            <span class="font-display font-bold text-xl leading-none tracking-tight text-ink">
+              Opportunity<span class="text-accent">Atlas</span>
             </span>
             <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-mono font-medium bg-white border border-line text-muted">
               BETA
@@ -132,7 +132,7 @@
   <footer class="border-t border-line bg-white/70 mt-14 py-7 px-4 sm:px-8 text-xs text-muted">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-2.5">
-        <span class="font-serif text-lg text-ink">Opportunity<span class="italic text-accent">Atlas</span></span>
+        <span class="font-display font-bold text-base text-ink">Opportunity<span class="text-accent">Atlas</span></span>
         <span>— Independent paid opportunity &amp; fellowship directory. Always free for students.</span>
       </div>
       <div class="flex items-center gap-5 font-medium">
@@ -149,7 +149,7 @@
       <button onclick="closeAuthModal()" class="absolute right-4 top-4 w-8 h-8 rounded-xl bg-paper hover:bg-line text-muted flex items-center justify-center">
         <i class="fa-solid fa-xmark"></i>
       </button>
-      <h3 class="font-serif text-2xl text-ink">Save Your Personal Workspace</h3>
+      <h3 class="font-display font-bold text-xl text-ink tracking-tight">Save Your Personal Workspace</h3>
       <p class="text-xs text-muted mt-1 mb-5">Keep your parsed CV, auto-reflecting cold emails, and application pipeline private across sessions.</p>
 
       <div class="flex gap-1.5 p-1 bg-paper rounded-xl text-xs font-semibold mb-4 border border-line">

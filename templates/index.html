@@ -16,8 +16,8 @@
           </span>
         </div>
 
-        <h1 class="font-serif text-3xl sm:text-5xl text-ink leading-[1.06] tracking-tight">
-          Not just another job board — <span class="italic text-accent">every paid path</span> across industry &amp; research.
+        <h1 class="font-display font-bold text-2xl sm:text-4xl text-ink leading-[1.12] tracking-tight">
+          Not just another job board — <span class="text-accent">every paid path</span> across industry &amp; research.
         </h1>
 
         <p class="text-xs sm:text-sm text-muted mt-3 max-w-2xl leading-relaxed">
@@ -53,11 +53,11 @@
 
         <div class="grid grid-cols-2 gap-3 my-3">
           <div class="p-3 rounded-2xl bg-paper border border-line">
-            <div class="font-serif text-3xl text-ink leading-none" id="heroTotal">{{ stats.total_active }}</div>
+            <div class="font-display font-bold text-2xl sm:text-3xl text-ink leading-none" id="heroTotal">{{ stats.total_active }}</div>
             <div class="text-[11px] text-muted font-medium mt-1">Open Paid Roles</div>
           </div>
           <div class="p-3 rounded-2xl bg-paper border border-line">
-            <div class="font-serif text-3xl text-accent leading-none" id="heroSources">{{ stats.sources_count }}</div>
+            <div class="font-display font-bold text-2xl sm:text-3xl text-accent leading-none" id="heroSources">{{ stats.sources_count }}</div>
             <div class="text-[11px] text-muted font-medium mt-1">Live Sources</div>
           </div>
         </div>
@@ -140,7 +140,7 @@
   <div id="oppLedger" class="hidden sheet rounded-3xl overflow-hidden divide-y divide-line"></div>
 
   <div id="emptyState" class="hidden text-center py-16 sheet rounded-3xl">
-    <p class="font-serif text-2xl text-ink">No roles match those filters</p>
+    <p class="font-display font-bold text-xl text-ink">No roles match those filters</p>
     <p class="text-xs text-muted mt-1">Clear your search query or switch back to "All Streams".</p>
   </div>
 
@@ -150,7 +150,7 @@
       <div class="px-6 py-4 border-b border-line bg-paper flex items-center justify-between gap-4">
         <div class="min-w-0">
           <span class="text-[11px] font-mono font-semibold uppercase text-accent" id="mMeta">Role Details</span>
-          <h3 class="font-serif text-2xl text-ink truncate" id="mTitle">Role @ Org</h3>
+          <h3 class="font-display font-bold text-xl text-ink truncate" id="mTitle">Role @ Org</h3>
         </div>
         <button onclick="closeDossier()" class="w-9 h-9 rounded-xl bg-white border border-line hover:border-ink text-muted flex items-center justify-center shrink-0">
           <i class="fa-solid fa-xmark"></i>
