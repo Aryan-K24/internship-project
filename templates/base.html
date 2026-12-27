@@ -6,125 +6,40 @@
   <title>{% block title %}OpportunityAtlas — Paid Internships &amp; Global Research Index{% endblock %}</title>
   <meta name="description" content="{% block meta_desc %}An independent, spam-free index of verified paid internships, global &amp; Indian research fellowships, finance, writing, filmmaking, and engineering roles — with a ₹0 CV-tailored cold-email studio.{% endblock %}">
   {% block og_tags %}{% endblock %}
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            paper: '#F6F4EF',
-            ink: '#161614',
-            muted: '#5E5D58',
-            line: '#E3DFD6',
-            accent: {
-              DEFAULT: '#C2410C',
-              soft: '#FFF3EC',
-              border: '#FDBA9A',
-              dark: '#9A3412'
-            },
-            forest: {
-              DEFAULT: '#0F5132',
-              soft: '#EAF6EF',
-              border: '#B7E1C8'
-            }
-          },
-          fontFamily: {
-            display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-            sans: ['"Plus Jakarta Sans"', '"Inter"', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace']
-          }
-        }
-      }
-    }
-  </script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&amp;family=Lora:ital@1&amp;display=swap">
   <style>
-    body {
-      background-color: #F6F4EF;
-      color: #161614;
-      -webkit-font-smoothing: antialiased;
-    }
-    .sheet {
-      background: #FFFFFF;
-      border: 1px solid #E3DFD6;
-      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease, border-color 0.18s ease;
-    }
-    .sheet-interactive:hover {
-      transform: translateY(-2px);
-      border-color: #161614;
-      box-shadow: 0 10px 26px -10px rgba(22, 22, 20, 0.14);
-    }
-    .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
-    .custom-scrollbar::-webkit-scrollbar-track { background: #F6F4EF; border-radius: 6px; }
-    .custom-scrollbar::-webkit-scrollbar-thumb { background: #CEC9BD; border-radius: 6px; }
+    {% include "styles/components.css" %}
+    {% include "styles/icons.css" %}
+    {% include "styles/atlas.css" %}
+    {% if opp is not defined %}
+    :root { --observatory: url("data:image/webp;base64,{% include 'styles/observatory.b64' %}"); }
+    {% endif %}
   </style>
 </head>
-<body class="min-h-screen flex flex-col font-sans selection:bg-accent selection:text-white">
+<body class="min-h-screen flex flex-col">
 
-  <!-- Editorial Top Bar -->
-  <div class="bg-ink text-paper text-[11px] font-mono py-1.5 px-4 text-center tracking-wide">
-    <span class="opacity-80">INDEX EDITION</span>
-    <span class="mx-2 text-stone-500">•</span>
-    <span>ZERO UNPAID LISTINGS</span>
-    <span class="mx-2 text-stone-500">•</span>
-    <span class="text-emerald-300">100% FREE FOR STUDENTS ACROSS ALL 6 STREAMS</span>
-  </div>
-
-  <header class="sticky top-0 z-40 bg-paper/92 backdrop-blur-md border-b border-line px-4 sm:px-8 py-3.5">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
-      <a href="/" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-xl bg-ink text-paper flex items-center justify-center font-display font-bold text-base tracking-tight shadow-sm group-hover:bg-accent transition-colors">
-          OA
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="font-display font-bold text-xl leading-none tracking-tight text-ink">
-              Opportunity<span class="text-accent">Atlas</span>
-            </span>
-            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-mono font-medium bg-white border border-line text-muted">
-              BETA
-            </span>
-          </div>
-          <p class="text-[11px] text-muted font-medium hidden sm:block mt-0.5">
-            Paid Internships, Global Research Labs &amp; ₹0 CV Cold-Email Studio
-          </p>
-        </div>
+  <header>
+    <div class="site-bar">
+      <a href="/" class="brand" aria-label="OpportunityAtlas home">
+        <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path fill="#182448" d="M1 34 17.6 4Q19 1 21 4l5.3 9.7-5 8.2-2.4-4.4L10.2 34Z"/><path fill="#ff6936" d="m14 34 14.4-24L39 34h-9l-2.9-7-4.2 7Z"/><circle fill="#ff6936" cx="34" cy="5" r="3.6"/></svg>
+        <span>Opportunity<span>Atlas</span></span>
       </a>
-
-      <nav class="flex items-center gap-1 sm:gap-1.5 text-xs font-semibold overflow-x-auto">
-        <a href="/" class="px-3.5 py-2 rounded-xl {{ 'bg-ink text-paper shadow-sm' if active_page == 'explore' else 'text-muted hover:text-ink hover:bg-white/70' }} transition whitespace-nowrap">
-          Index
-        </a>
-        <a href="/profile" class="px-3.5 py-2 rounded-xl {{ 'bg-ink text-paper shadow-sm' if active_page == 'profile' else 'text-muted hover:text-ink hover:bg-white/70' }} transition whitespace-nowrap flex items-center gap-1.5">
-          <i class="fa-solid fa-wand-magic-sparkles text-[11px] {{ 'text-amber-300' if active_page == 'profile' else 'text-accent' }}"></i>
-          <span>CV &amp; Draft Studio</span>
-        </a>
-        <a href="/tracker" class="px-3.5 py-2 rounded-xl {{ 'bg-ink text-paper shadow-sm' if active_page == 'tracker' else 'text-muted hover:text-ink hover:bg-white/70' }} transition whitespace-nowrap">
-          Pipeline Tracker
-        </a>
-        <a href="/sponsor" class="px-3.5 py-2 rounded-xl {{ 'bg-ink text-paper shadow-sm' if active_page == 'sponsor' else 'text-muted hover:text-ink hover:bg-white/70' }} transition whitespace-nowrap">
-          Feature / Partner
-        </a>
-
-        <div class="h-5 w-px bg-line mx-1 hidden sm:block"></div>
-
-        {% if current_user and current_user.id != 1 %}
-          <span class="px-3 py-1.5 rounded-xl bg-white text-ink border border-line whitespace-nowrap font-mono text-[11px]">
-            <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5"></span>{{ current_user.full_name }}
-          </span>
-          <a href="/auth/logout" class="px-2.5 py-1.5 rounded-xl text-muted hover:text-rose-700 transition">Logout</a>
-        {% else %}
-          <button onclick="openAuthModal()" class="px-3.5 py-2 rounded-xl bg-accent hover:bg-accent-dark text-white font-bold transition whitespace-nowrap shadow-sm">
-            Sign In / Join
-          </button>
-        {% endif %}
+      <nav>
+        {% for page, path, icon, label in [('explore','/','compass','Explore'),('profile','/profile','spark','CV Studio'),('tracker','/tracker','columns','Pipeline'),('sponsor','/sponsor','partner','Partner')] %}
+        <a href="{{ path }}" {% if active_page == page %}aria-current="page"{% endif %}><i class="fa-solid fa-{{ icon }}"></i>{{ label }}</a>
+        {% endfor %}
       </nav>
+      <div class="account">
+        {% if current_user and current_user.id != 1 %}
+        <span title="{{ current_user.full_name }}">{{ current_user.full_name }}</span><a href="/auth/logout">Logout</a>
+        {% else %}
+        <button onclick="openAuthModal()"><i class="fa-solid fa-user"></i>Sign in / Join</button>
+        {% endif %}
+      </div>
     </div>
   </header>
-
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-7">
     {% block content %}{% endblock %}
   </main>
@@ -146,11 +61,11 @@
   <!-- Auth Modal -->
   <div id="authModal" class="fixed inset-0 z-50 bg-ink/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
     <div class="bg-white border border-line max-w-md w-full rounded-3xl p-7 shadow-2xl relative">
-      <button onclick="closeAuthModal()" class="absolute right-4 top-4 w-8 h-8 rounded-xl bg-paper hover:bg-line text-muted flex items-center justify-center">
+      <button onclick="closeAuthModal()" aria-label="Close" class="absolute right-4 top-4 w-8 h-8 rounded-xl bg-paper hover:bg-line text-muted flex items-center justify-center">
         <i class="fa-solid fa-xmark"></i>
       </button>
-      <h3 class="font-display font-bold text-xl text-ink tracking-tight">Save Your Personal Workspace</h3>
-      <p class="text-xs text-muted mt-1 mb-5">Keep your parsed CV, auto-reflecting cold emails, and application pipeline private across sessions.</p>
+      <h3 class="font-display font-bold text-xl text-ink tracking-tight">Your workspace</h3>
+      <p class="text-xs text-muted mt-1 mb-5">Sign in or join to save your CV, drafts and applications across sessions.</p>
 
       <div class="flex gap-1.5 p-1 bg-paper rounded-xl text-xs font-semibold mb-4 border border-line">
         <button onclick="switchAuthTab('register')" id="btnAuthReg" class="flex-1 py-2 rounded-lg bg-white text-ink shadow-sm">Create Free Account</button>

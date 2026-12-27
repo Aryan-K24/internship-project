@@ -3,33 +3,31 @@
 
 {% block content %}
 <div class="space-y-6">
-  <div class="sheet rounded-3xl p-6">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div>
-        <span class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">APPLICATION PIPELINE</span>
-        <h1 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-0.5 tracking-tight">Pending Review → Applied → Rejected</h1>
-        <p class="text-xs text-muted mt-1">
-          Links you click move into <strong>Pending Review</strong> first so your <strong>Applied</strong> count stays 100% honest.
-        </p>
-      </div>
+<div class="page-intro">
+  <span class="eyebrow">Pipeline tracker</span>
+  <h1>Your <em>applications</em></h1>
+  <p>Opening an application link adds the role to Pending Review. Mark it as Applied once you’ve submitted it.</p>
+</div>
+  <div class="sheet rounded-2xl p-4 flex flex-wrap gap-4 items-center justify-between" id="tracker-head">
+    <div>
       <div class="flex items-center gap-2">
-        <select id="tSort" onchange="loadTracker()" class="bg-paper border border-line text-xs font-semibold rounded-xl px-3 py-2">
-          <option value="newest" selected>Sort: Newest Updated</option>
-          <option value="oldest">Sort: Oldest Updated</option>
+        <select aria-label="Sort by last update" id="tSort" onchange="loadTracker()" class="bg-paper border border-line text-xs font-semibold rounded-xl px-3 py-2">
+          <option value="newest" selected>Latest updates</option>
+          <option value="oldest">Oldest updates</option>
         </select>
-        <a href="/" class="px-4 py-2 rounded-xl bg-ink text-paper text-xs font-bold">+ Browse Index</a>
+        <a href="/" class="px-4 py-2 rounded-xl bg-ink text-paper text-xs font-bold">Explore</a>
       </div>
     </div>
 
-    <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-line text-xs font-bold">
+    <div class="flex flex-wrap gap-2 text-xs font-bold">
       <button onclick="setTab('Pending Review')" id="ttab-Pending Review" class="px-4 py-2 rounded-xl bg-ink text-paper shadow-sm">
-        ⏳ Pending Review (<span id="tc-Pending Review">{{ stats.pending_review }}</span>)
+        Pending Review (<span id="tc-Pending Review">{{ stats.pending_review }}</span>)
       </button>
       <button onclick="setTab('Applied')" id="ttab-Applied" class="px-4 py-2 rounded-xl bg-paper text-ink border border-line">
-        ✓ Applied (<span id="tc-Applied">{{ stats.applied }}</span>)
+        Applied (<span id="tc-Applied">{{ stats.applied }}</span>)
       </button>
       <button onclick="setTab('Rejected')" id="ttab-Rejected" class="px-4 py-2 rounded-xl bg-paper text-ink border border-line">
-        ✕ Rejected (<span id="tc-Rejected">{{ stats.rejected }}</span>)
+        Rejected (<span id="tc-Rejected">{{ stats.rejected }}</span>)
       </button>
     </div>
   </div>
@@ -37,7 +35,7 @@
   <div id="trackerGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
   <div id="trackerEmpty" class="hidden text-center py-16 sheet rounded-3xl">
     <p class="font-display font-bold text-xl text-ink">Nothing in this stage yet</p>
-    <p class="text-xs text-muted mt-1">Click "Apply" on any listing in the Index to inspect it in Pending Review.</p>
+    <p class="text-xs text-muted mt-1">Click "Apply" on any listing in Explore to inspect it in Pending Review.</p>
   </div>
 </div>
 {% endblock %}

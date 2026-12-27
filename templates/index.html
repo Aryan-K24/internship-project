@@ -2,103 +2,35 @@
 {% block title %}OpportunityAtlas — Verified Paid Internships &amp; Global Fellowships{% endblock %}
 
 {% block content %}
-  <!-- Asymmetric Editorial Masthead + Command Bar -->
-  <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-7">
-    <!-- Left Headline Sheet -->
-    <div class="lg:col-span-8 sheet rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
-      <div>
-        <div class="flex flex-wrap items-center gap-2 mb-3">
-          <span class="px-2.5 py-1 rounded-md bg-forest-soft text-forest border border-forest-border text-[11px] font-mono font-semibold">
-            <i class="fa-solid fa-check-double mr-1"></i> VERIFIED PAID ONLY
-          </span>
-          <span class="px-2.5 py-1 rounded-md bg-paper text-muted border border-line text-[11px] font-mono">
-            INDIA + GLOBAL LABS • 6 STREAMS
-          </span>
+  <section class="sky">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="signal"></span> Live index <span class="separator"></span> Free for students</div>
+      <h1>Find your next <em>opportunity.</em></h1>
+      <p>Explore verified paid internships, research roles and fellowships worldwide.</p>
+      <div class="search-row">
+        <div class="search-field">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="searchInput" oninput="debounceSearch()" aria-label="Search roles, organisations or locations" placeholder="Search roles or locations">
+          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden" aria-label="Clear search"><i class="fa-solid fa-xmark"></i></button>
         </div>
-
-        <h1 class="font-display font-bold text-2xl sm:text-4xl text-ink leading-[1.12] tracking-tight">
-          Not just another job board — <span class="text-accent">every paid path</span> across industry &amp; research.
-        </h1>
-
-        <p class="text-xs sm:text-sm text-muted mt-3 max-w-2xl leading-relaxed">
-          Curated daily from direct startup boards, Indian &amp; international research institutes, finance &amp; policy portals, and film/writing studios. Upload your CV once in the studio to generate tailored cold emails automatically.
-        </p>
+        <button onclick="runLiveScout()" id="btnScoutNow" aria-label="Refresh live feeds" title="Refresh live feeds"><i class="fa-solid fa-rotate"></i><span>Refresh Live Feeds</span></button>
       </div>
-
-      <!-- Command Search Inside Masthead -->
-      <div class="mt-6 pt-5 border-t border-line flex flex-col sm:flex-row gap-2.5">
-        <div class="relative flex-1">
-          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-muted text-xs"></i>
-          <input type="text" id="searchInput" oninput="debounceSearch()" placeholder="Try 'cern', 'video editing', 'rbi', 'full stack bangalore', 'remote writing'..." class="w-full pl-10 pr-8 py-3 rounded-2xl bg-paper border border-line text-xs sm:text-sm text-ink placeholder-stone-400 focus:outline-none focus:border-ink focus:bg-white transition">
-          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-ink text-xs px-1">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
-        <button onclick="runLiveScout()" id="btnScoutNow" class="px-5 py-3 rounded-2xl bg-ink hover:bg-stone-800 text-paper text-xs font-bold transition flex items-center justify-center gap-2 whitespace-nowrap shadow-sm">
-          <i class="fa-solid fa-rotate"></i>
-          <span>Refresh Live Feeds</span>
-        </button>
+      <div class="pulse">
+        <span><i class="fa-solid fa-brief"></i><b id="heroTotal">{{ stats.total_active }}</b> paid roles</span>
+        <span><i class="fa-solid fa-globe"></i><b id="heroSources">{{ stats.sources_count }}</b> sources</span>
+        <a href="/tracker"><i class="fa-solid fa-hourglass-half"></i><b id="navPendingCount">{{ stats.pending_review }}</b> pending review</a>
       </div>
     </div>
-
-    <!-- Right Bento Pulse & CV Shortcut -->
-    <div class="lg:col-span-4 flex flex-col gap-4">
-      <div class="sheet rounded-3xl p-5 flex-1 flex flex-col justify-between">
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] font-mono uppercase tracking-wider text-muted font-semibold">Live Index Pulse</span>
-          <span class="inline-flex items-center gap-1.5 text-[11px] font-mono text-forest font-semibold">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> ACTIVE
-          </span>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3 my-3">
-          <div class="p-3 rounded-2xl bg-paper border border-line">
-            <div class="font-display font-bold text-2xl sm:text-3xl text-ink leading-none" id="heroTotal">{{ stats.total_active }}</div>
-            <div class="text-[11px] text-muted font-medium mt-1">Open Paid Roles</div>
-          </div>
-          <div class="p-3 rounded-2xl bg-paper border border-line">
-            <div class="font-display font-bold text-2xl sm:text-3xl text-accent leading-none" id="heroSources">{{ stats.sources_count }}</div>
-            <div class="text-[11px] text-muted font-medium mt-1">Live Sources</div>
-          </div>
-        </div>
-
-        <a href="/tracker" class="w-full px-3.5 py-2.5 rounded-xl bg-accent-soft hover:bg-orange-100 text-accent-dark border border-accent-border text-xs font-bold flex items-center justify-between transition">
-          <span><i class="fa-solid fa-hourglass-half mr-1.5"></i>Pending Review Queue</span>
-          <span class="font-mono bg-white px-2 py-0.5 rounded-md border border-accent-border" id="navPendingCount">{{ stats.pending_review }}</span>
-        </a>
-      </div>
-
-      <a href="/profile" class="rounded-3xl bg-ink text-paper p-5 hover:bg-stone-800 transition flex items-center justify-between gap-3 group shadow-sm">
-        <div>
-          <span class="text-[10px] font-mono uppercase tracking-wider text-amber-300 font-semibold">₹0 AUTO-DRAFT STUDIO</span>
-          <div class="font-bold text-sm mt-0.5">Upload CV PDF &amp; Auto-Write Cold Emails</div>
-        </div>
-        <div class="w-9 h-9 rounded-xl bg-white/10 group-hover:bg-accent flex items-center justify-center shrink-0 transition">
-          <i class="fa-solid fa-arrow-right text-xs"></i>
-        </div>
-      </a>
-    </div>
+    <a href="/profile" class="studio-link"><i class="fa-solid fa-spark"></i> Draft emails with your CV</a>
   </section>
-
-  <!-- 6 Domain Directory Tabs -->
-  <section class="mb-5">
-    <div class="flex items-center gap-2 overflow-x-auto pb-1">
-      <button onclick="setDomain('all')" id="dom-all" class="px-4 py-2.5 rounded-xl bg-ink text-paper text-xs font-bold whitespace-nowrap transition shadow-sm">
-        All Streams <span class="ml-1 font-mono opacity-75">({{ stats.total_active }})</span>
-      </button>
-      {% for key, dom in domains.items() %}
-      <button onclick="setDomain('{{ key }}')" id="dom-{{ key }}" class="px-4 py-2.5 rounded-xl bg-white hover:border-ink text-ink border border-line text-xs font-semibold whitespace-nowrap transition flex items-center gap-2">
-        <i class="fa-solid {{ dom.icon }} text-accent"></i>
-        <span>{{ dom.short }}</span>
-        <span class="font-mono text-[11px] text-muted">({{ stats.domain_counts.get(key, 0) }})</span>
-      </button>
-      {% endfor %}
-    </div>
+  <section class="streams" aria-label="Streams">
+    <button onclick="setDomain('all')" id="dom-all" class="bg-ink"><i class="fa-solid fa-grid"></i>All Streams <span>{{ stats.total_active }}</span></button>
+    {% for key, dom in domains.items() %}
+    <button onclick="setDomain('{{ key }}')" id="dom-{{ key }}"><i class="fa-solid {{ dom.icon }}"></i>{{ dom.short }} <span>{{ stats.domain_counts.get(key, 0) }}</span></button>
+    {% endfor %}
   </section>
-
-  <!-- Filter & Dual-View Toolbar -->
-  <section class="sheet rounded-2xl p-3 mb-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-    <div class="flex flex-wrap items-center gap-2">
+  <section class="browser-tools">
+    <div class="filter-row">
       <div class="flex items-center gap-1 p-1 bg-paper rounded-xl text-xs font-semibold border border-line">
         <button onclick="setRegion('all')" id="reg-all" class="px-3 py-1.5 rounded-lg bg-white text-ink shadow-sm font-bold">All Regions</button>
         <button onclick="setRegion('India')" id="reg-India" class="px-3 py-1.5 rounded-lg text-muted hover:text-ink">India</button>
@@ -114,17 +46,15 @@
       </div>
     </div>
 
-    <div class="flex items-center justify-between lg:justify-end gap-2.5">
-      <span class="text-xs font-mono text-muted" id="feedSummary">Loading...</span>
-
-      <select id="sortFilter" onchange="loadFeed()" class="bg-paper border border-line text-xs text-ink font-semibold rounded-xl px-3 py-2 focus:outline-none focus:border-ink">
+    <div class="view-tools">
+      <select aria-label="Sort opportunities" id="sortFilter" onchange="loadFeed()" class="bg-paper border border-line text-xs text-ink font-semibold rounded-xl px-3 py-2 focus:outline-none focus:border-ink">
         <option value="newest" selected>Sort: Newest</option>
         <option value="deadline">Sort: Deadline</option>
         <option value="oldest">Sort: Oldest</option>
       </select>
 
-      <!-- Dual View Toggle: Editorial Cards vs Scannable Index Ledger -->
-      <div class="flex items-center gap-1 p-1 bg-paper rounded-xl border border-line text-xs font-semibold">
+      <!-- Card and compact views -->
+      <div class="view-switch">
         <button onclick="setViewMode('cards')" id="view-cards" class="px-2.5 py-1.5 rounded-lg bg-white text-ink shadow-sm" title="Editorial Card View">
           <i class="fa-solid fa-grip"></i>
         </button>
@@ -135,11 +65,12 @@
     </div>
   </section>
 
-  <!-- Feed Container -->
+  <div class="result-name"><h2>Opportunities</h2><span id="feedSummary" aria-live="polite">Loading...</span></div>
   <div id="oppGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
   <div id="oppLedger" class="hidden sheet rounded-3xl overflow-hidden divide-y divide-line"></div>
 
   <div id="emptyState" class="hidden text-center py-16 sheet rounded-3xl">
+    <div class="empty-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
     <p class="font-display font-bold text-xl text-ink">No roles match those filters</p>
     <p class="text-xs text-muted mt-1">Clear your search query or switch back to "All Streams".</p>
   </div>
@@ -152,7 +83,7 @@
           <span class="text-[11px] font-mono font-semibold uppercase text-accent" id="mMeta">Role Details</span>
           <h3 class="font-display font-bold text-xl text-ink truncate" id="mTitle">Role @ Org</h3>
         </div>
-        <button onclick="closeDossier()" class="w-9 h-9 rounded-xl bg-white border border-line hover:border-ink text-muted flex items-center justify-center shrink-0">
+        <button onclick="closeDossier()" aria-label="Close" class="w-9 h-9 rounded-xl bg-white border border-line hover:border-ink text-muted flex items-center justify-center shrink-0">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
@@ -338,17 +269,12 @@
         : '';
 
       return `
-        <article class="sheet sheet-interactive rounded-2xl p-5 flex flex-col justify-between">
+        <article data-stream="${o.domain}" class="sheet sheet-interactive rounded-2xl p-5 flex flex-col justify-between">
           <div>
-            <!-- Editorial Top Metadata Line -->
-            <div class="flex items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-wider text-muted pb-3 border-b border-line/70">
-              <div class="flex items-center gap-1.5 truncate">
-                <span class="font-bold text-ink">${domLabel}</span>
-                ${typeTag}
-              </div>
-              <span class="shrink-0">${o.region === 'India' ? 'IN' : 'GLOBAL'} • ${o.source}</span>
+            <div class="card-meta">
+              <span class="stream-label"><i class="fa-solid ${o.domain_meta?.icon || 'fa-brief'}"></i>${domLabel}</span>
+              <span>${o.region === 'India' ? 'IN' : 'GLOBAL'} • ${o.source}</span>
             </div>
-
             <!-- Title & Organization -->
             <div class="mt-3.5">
               <a href="/role/${o.id}" class="font-bold text-base text-ink leading-snug hover:text-accent transition line-clamp-2 block">
@@ -360,6 +286,7 @@
             <!-- Crisp Location + Stipend Row -->
             <div class="mt-3.5 flex flex-wrap items-center gap-2 text-[11px]">
               <span class="text-muted font-medium"><i class="fa-solid fa-location-dot mr-1 text-stone-400"></i>${o.location}</span>
+              ${typeTag}
               <span class="px-2.5 py-0.5 rounded-md bg-forest-soft text-forest border border-forest-border font-mono font-semibold">${o.stipend}</span>
             </div>
 

@@ -2,20 +2,19 @@
 {% block title %}CV &amp; Auto-Reflecting Draft Studio — OpportunityAtlas{% endblock %}
 
 {% block content %}
-<div class="mb-6">
-  <span class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">₹0 CANDIDATE STUDIO</span>
-  <h1 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1 tracking-tight">Upload Your CV Once. Every Cold Email Adapts Automatically.</h1>
-  <p class="text-xs sm:text-sm text-muted mt-1.5 max-w-2xl">Edit any link, highlight, or skill below — all cold emails, hooks, and motivation letters across every opportunity update immediately at ₹0 cost.</p>
+<div class="page-intro">
+  <span class="eyebrow">CV Studio</span>
+  <h1>Your CV and <em>drafts</em></h1>
+  <p>Upload your CV or edit your profile. Save your changes to update your cold emails and motivation letters for every role.</p>
 </div>
-
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
   <!-- Left Column: Step 1 Upload CV + Step 2 Edit Dossier -->
   <div class="lg:col-span-7 space-y-6">
     <!-- Step 1: CV Dropzone -->
     <div class="sheet rounded-3xl p-6">
       <div class="flex items-center justify-between gap-2 mb-3">
-        <span class="text-xs font-mono font-bold text-ink uppercase">Step 01 — Extract From PDF CV</span>
-        <span class="px-2.5 py-0.5 rounded-md bg-forest-soft text-forest border border-forest-border text-[10px] font-mono font-semibold">DETERMINISTIC • ₹0</span>
+        <span class="text-xs font-mono font-bold text-ink uppercase">Upload your CV as a PDF</span>
+        <span class="px-2.5 py-0.5 rounded-md bg-forest-soft text-forest border border-forest-border text-[10px] font-mono font-semibold">FREE</span>
       </div>
       {% if profile.cv_filename %}
         <p class="text-xs text-forest font-semibold mb-3"><i class="fa-solid fa-file-pdf mr-1"></i> Active CV: {{ profile.cv_filename }}</p>
@@ -37,8 +36,8 @@
     <!-- Step 2: Editable Master Profile -->
     <form action="/profile/save" method="POST" onsubmit="syncHighlightsField()" class="sheet rounded-3xl p-6 sm:p-8 space-y-6 text-[13px]">
       <div class="flex items-center justify-between border-b border-line pb-3.5">
-        <span class="text-xs font-mono font-bold text-ink uppercase">Step 02 — Refine Details &amp; Proof Links</span>
-        <span class="text-[11px] text-muted">Auto-reflects on save</span>
+        <span class="text-xs font-mono font-bold text-ink uppercase">Profile and work samples</span>
+        <span class="text-[11px] text-muted">Updates on save</span>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
