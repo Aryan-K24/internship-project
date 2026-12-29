@@ -148,7 +148,7 @@ def page_profile(request: Request, saved: str = ""):
     preview = generate_application_packet(profile, sample_opp)
     msg = ""
     if saved == "cv":
-        msg = "CV PDF parsed at ₹0 cost and saved! Your cold emails everywhere now reflect your updated CV."
+        msg = "CV PDF parsed and saved! Your cold emails everywhere now reflect your updated CV."
     elif saved == "profile":
         msg = "Profile saved! All cold emails and pitches across the platform updated automatically."
     return templates.TemplateResponse(

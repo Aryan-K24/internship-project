@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block title %}{{ opp.title }} — {{ opp.organization }} | OpportunityAtlas{% endblock %}
-{% block meta_desc %}{{ opp.title }} at {{ opp.organization }} ({{ opp.location }}). Stipend: {{ opp.stipend }}. Verified listing with ₹0 CV-tailored cold email.{% endblock %}
+{% block meta_desc %}{{ opp.title }} at {{ opp.organization }} ({{ opp.location }}). Stipend: {{ opp.stipend }}. Verified listing with instant CV-tailored cold email.{% endblock %}
 {% block og_tags %}
   <meta property="og:title" content="{{ opp.title }} — {{ opp.organization }}">
   <meta property="og:description" content="{{ opp.stipend }} • {{ opp.location }} • {{ opp.domain_meta.label }}">
