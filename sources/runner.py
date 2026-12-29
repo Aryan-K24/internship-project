@@ -16,12 +16,12 @@ from sources.research_global import fetch_global_research_and_fellowships
 
 
 SOURCE_CONNECTORS = [
-    ("Remote Feeds (Remotive/RemoteOK/WWR)", fetch_remote_feeds),
-    ("Direct ATS (Greenhouse/Lever)", fetch_ats_boards),
+    ("Remote Feeds (Remotive/Arbeitnow/Himalayas/WWR/RemoteOK)", fetch_remote_feeds),
+    ("Direct ATS (Greenhouse/Lever/Ashby)", fetch_ats_boards),
     ("India Portals (Unstop/Internshala)", fetch_india_portals),
-    ("Creative & Writing (ProBlogger/Dribbble/Behance)", fetch_creative_and_writing),
-    ("India Research & Policy Institutes", fetch_india_research_and_policy),
-    ("Global Research & Fellowships", fetch_global_research_and_fellowships),
+    ("Creative & Writing (ProBlogger/Dribbble/Behance/Fellowships)", fetch_creative_and_writing),
+    ("India Research, Core Eng & Policy Institutes", fetch_india_research_and_policy),
+    ("Global Research, Space & Fellowships", fetch_global_research_and_fellowships),
 ]
 
 

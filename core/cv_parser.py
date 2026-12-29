@@ -90,7 +90,7 @@ def _words_to_lines(words: list[dict]) -> list[str]:
 
 
 def _extract_two_column_page(page) -> str:
-    """Detects sidebar + main column splits in PDF pages so columns never interleave."""
+    """Detects sidebar + main column splits in PDF pages so columns never interleave or drop banner words."""
     words = page.extract_words(keep_blank_chars=False, use_text_flow=False) or []
     if len(words) < 20:
         return page.extract_text() or ""
@@ -101,16 +101,27 @@ def _extract_two_column_page(page) -> str:
     for frac in range(28, 46, 2):
         split_x = pw * (frac / 100.0)
         crossing = sum(1 for w in words if w["x0"] < split_x < w["x1"])
-        left_count = sum(1 for w in words if w["x1"] <= split_x)
-        right_count = sum(1 for w in words if w["x0"] >= split_x)
+        left_count = sum(1 for w in words if (w["x0"] + w["x1"]) / 2.0 <= split_x)
+        right_count = sum(1 for w in words if (w["x0"] + w["x1"]) / 2.0 > split_x)
         if left_count >= 12 and right_count >= 20 and crossing < best_crossing:
             best_crossing = crossing
             best_split = split_x
 
-    if best_split is not None and best_crossing <= 2:
-        left_words = [w for w in words if w["x1"] <= best_split]
-        right_words = [w for w in words if w["x0"] >= best_split]
-        return "\n".join(_words_to_lines(left_words) + ["---COLUMN_BREAK---"] + _words_to_lines(right_words))
+    if best_split is not None and best_crossing <= 4:
+        # Preserve top full-width header banner lines intact (above any crossing banner word)
+        crossing_tops = [w["top"] for w in words if w["x0"] < best_split < w["x1"] and w["top"] < (page.height or 800) * 0.25]
+        header_cutoff = (max(crossing_tops) + 8.0) if crossing_tops else 0.0
+        header_words = [w for w in words if w["top"] <= header_cutoff]
+        body_words = [w for w in words if w["top"] > header_cutoff]
+
+        left_words = [w for w in body_words if (w["x0"] + w["x1"]) / 2.0 <= best_split]
+        right_words = [w for w in body_words if (w["x0"] + w["x1"]) / 2.0 > best_split]
+        return "\n".join(
+            _words_to_lines(header_words)
+            + _words_to_lines(left_words)
+            + ["---COLUMN_BREAK---"]
+            + _words_to_lines(right_words)
+        )
 
     return page.extract_text() or ""
 
@@ -427,11 +438,22 @@ def parse_cv_text(raw_text: str, extra_uris: list[str] | None = None) -> dict:
     clean_lines = [ln for ln in lines if ln != "---COLUMN_BREAK---"]
     text_l = raw_text.lower()
 
+    _ROLE_NOISE = {
+        "undergraduate", "graduate", "student", "engineer", "developer", "designer",
+        "writer", "editor", "analyst", "intern", "builder", "full-stack", "fullstack",
+        "frontend", "backend", "contact", "skills", "profile", "summary", "experience",
+        "education", "projects", "resume", "curriculum", "vitae",
+    }
     full_name = ""
-    for ln in clean_lines[:6]:
+    for ln in clean_lines[:8]:
         if "@" in ln or "http" in ln.lower() or any(ch.isdigit() for ch in ln):
             continue
-        if 2 <= len(ln.split()) <= 4 and len(ln) <= 45:
+        if any(sep in ln for sep in ["·", "|", "/", "•", ","]):
+            continue
+        toks = ln.split()
+        if any(t.lower().strip(":-") in _ROLE_NOISE for t in toks):
+            continue
+        if 2 <= len(toks) <= 4 and len(ln) <= 45:
             full_name = ln.title() if ln.isupper() else ln
             break
 

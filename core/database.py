@@ -1,4 +1,4 @@
-"""SQLite (local prototype) / PostgreSQL-ready database layer for multi-domain platform."""
+"""Dual-backend database layer: SQLite (local prototype) + PostgreSQL (production via DATABASE_URL)."""
 
 import hashlib
 import hmac
@@ -13,16 +13,88 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_DB_PATH = os.path.join(BASE_DIR, "platform.db")
 
 
+class _CompatRow(dict):
+    """Row mapping supporting both dict key lookup (`row['col']`) and tuple indexing (`row[0]`)."""
+
+    def __getitem__(self, key):
+        if isinstance(key, int):
+            return list(self.values())[key]
+        return super().__getitem__(key)
+
+
+class _CompatCursor:
+    """Thin cursor adapter translating `?` placeholders to `%s` when connected to PostgreSQL."""
+
+    def __init__(self, raw_cursor, is_pg: bool = False):
+        self._cur = raw_cursor
+        self._is_pg = is_pg
+
+    def execute(self, sql: str, params=()):
+        q = sql.replace("?", "%s") if self._is_pg else sql
+        self._cur.execute(q, params or ())
+        return self
+
+    def fetchone(self):
+        row = self._cur.fetchone()
+        if row is None:
+            return None
+        return _CompatRow(row) if self._is_pg and isinstance(row, dict) else row
+
+    def fetchall(self):
+        rows = self._cur.fetchall()
+        if self._is_pg:
+            return [_CompatRow(r) if isinstance(r, dict) else r for r in rows]
+        return rows
+
+    @property
+    def rowcount(self) -> int:
+        return self._cur.rowcount
+
+    @property
+    def lastrowid(self):
+        return getattr(self._cur, "lastrowid", None)
+
+
+class _CompatConnection:
+    def __init__(self, raw_conn, is_pg: bool = False):
+        self._conn = raw_conn
+        self.is_pg = is_pg
+
+    def cursor(self) -> _CompatCursor:
+        return _CompatCursor(self._conn.cursor(), is_pg=self.is_pg)
+
+    def commit(self):
+        self._conn.commit()
+
+    def close(self):
+        self._conn.close()
+
+
+def is_postgres() -> bool:
+    url = os.environ.get("DATABASE_URL", "").strip()
+    return url.startswith(("postgres://", "postgresql://"))
+
+
 def get_db_path() -> str:
     if os.environ.get("VERCEL") == "1":
         return "/tmp/platform.db"
     return os.environ.get("LOCAL_DB_PATH", DEFAULT_DB_PATH)
 
 
-def get_connection() -> sqlite3.Connection:
-    conn = sqlite3.connect(get_db_path())
-    conn.row_factory = sqlite3.Row
-    return conn
+def get_connection() -> _CompatConnection:
+    if is_postgres():
+        import psycopg
+        from psycopg.rows import dict_row
+
+        db_url = os.environ["DATABASE_URL"].strip()
+        if db_url.startswith("postgres://"):
+            db_url = "postgresql://" + db_url[len("postgres://"):]
+        raw = psycopg.connect(db_url, row_factory=dict_row)
+        return _CompatConnection(raw, is_pg=True)
+
+    raw = sqlite3.connect(get_db_path())
+    raw.row_factory = sqlite3.Row
+    return _CompatConnection(raw, is_pg=False)
 
 
 def hash_password(password: str, salt: str | None = None) -> str:
@@ -43,10 +115,11 @@ def verify_password(password: str, stored: str) -> bool:
 def init_db():
     conn = get_connection()
     cur = conn.cursor()
+    pk = "SERIAL PRIMARY KEY" if conn.is_pg else "INTEGER PRIMARY KEY AUTOINCREMENT"
 
-    cur.execute("""
+    cur.execute(f"""
     CREATE TABLE IF NOT EXISTS opportunities (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        id {pk},
         opp_key TEXT UNIQUE NOT NULL,
         title TEXT NOT NULL,
         organization TEXT NOT NULL,
@@ -70,9 +143,9 @@ def init_db():
     )
     """)
 
-    cur.execute("""
+    cur.execute(f"""
     CREATE TABLE IF NOT EXISTS users (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        id {pk},
         email TEXT UNIQUE NOT NULL,
         full_name TEXT NOT NULL,
         password_hash TEXT NOT NULL,
@@ -102,9 +175,9 @@ def init_db():
     )
     """)
 
-    cur.execute("""
+    cur.execute(f"""
     CREATE TABLE IF NOT EXISTS user_applications (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        id {pk},
         user_id INTEGER NOT NULL,
         opportunity_id INTEGER NOT NULL,
         status TEXT NOT NULL,
@@ -114,9 +187,9 @@ def init_db():
     )
     """)
 
-    cur.execute("""
+    cur.execute(f"""
     CREATE TABLE IF NOT EXISTS scout_runs (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        id {pk},
         source_name TEXT NOT NULL,
         added_count INTEGER DEFAULT 0,
         updated_count INTEGER DEFAULT 0,
@@ -134,6 +207,8 @@ def init_db():
             "INSERT INTO users (id, email, full_name, password_hash, created_at) VALUES (?, ?, ?, ?, ?)",
             (1, "demo@student.local", "Demo Student", hash_password("demo1234"), now),
         )
+        if conn.is_pg:
+            cur.execute("SELECT setval(pg_get_serial_sequence('users', 'id'), COALESCE((SELECT MAX(id) FROM users), 1))")
         cur.execute(
             """
             INSERT INTO user_profiles (
@@ -582,11 +657,18 @@ def create_user(email: str, full_name: str, password: str) -> tuple[bool, int | 
     now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     email = email.strip().lower()
     try:
-        cur.execute(
-            "INSERT INTO users (email, full_name, password_hash, created_at) VALUES (?, ?, ?, ?)",
-            (email, full_name.strip(), hash_password(password), now),
-        )
-        uid = cur.lastrowid
+        if conn.is_pg:
+            cur.execute(
+                "INSERT INTO users (email, full_name, password_hash, created_at) VALUES (?, ?, ?, ?) RETURNING id",
+                (email, full_name.strip(), hash_password(password), now),
+            )
+            uid = int(cur.fetchone()[0])
+        else:
+            cur.execute(
+                "INSERT INTO users (email, full_name, password_hash, created_at) VALUES (?, ?, ?, ?)",
+                (email, full_name.strip(), hash_password(password), now),
+            )
+            uid = cur.lastrowid
         cur.execute(
             "INSERT INTO user_profiles (user_id, full_name, email, updated_at) VALUES (?, ?, ?, ?)",
             (uid, full_name.strip(), email, now),
@@ -594,9 +676,21 @@ def create_user(email: str, full_name: str, password: str) -> tuple[bool, int | 
         conn.commit()
         conn.close()
         return True, uid
-    except sqlite3.IntegrityError:
+    except Exception as exc:
         conn.close()
-        return False, "An account with this email already exists."
+        err_l = str(exc).lower()
+        if isinstance(exc, sqlite3.IntegrityError) or "unique" in err_l or "duplicate" in err_l:
+            return False, "An account with this email already exists."
+        raise
+
+
+def list_active_role_ids(limit: int = 500) -> list[int]:
+    conn = get_connection()
+    cur = conn.cursor()
+    cur.execute("SELECT id FROM opportunities WHERE status = 'Active' ORDER BY id DESC LIMIT ?", (limit,))
+    rows = [int(r["id"]) for r in cur.fetchall()]
+    conn.close()
+    return rows
 
 
 def authenticate_user(email: str, password: str) -> dict | None:

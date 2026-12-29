@@ -46,13 +46,19 @@
         </div>
       </div>
 
-      <div class="mt-8 pt-5 border-t border-line flex flex-wrap items-center gap-3">
+      <div class="mt-8 pt-5 border-t border-line flex flex-wrap items-center gap-2.5">
         <a href="{{ opp.url }}" target="_blank" rel="noopener noreferrer" onclick="markPending({{ opp.id }})" class="px-5 py-2.5 rounded-xl bg-ink hover:bg-accent text-paper text-xs sm:text-sm font-bold flex items-center gap-2 transition shadow-sm">
           <span>Apply on Official Portal</span>
           <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
         </a>
         <button onclick="shareWa()" class="px-4 py-2.5 rounded-xl bg-forest-soft hover:bg-emerald-100 text-forest border border-forest-border text-xs sm:text-sm font-bold flex items-center gap-2 transition">
-          <i class="fa-brands fa-whatsapp"></i> Share with Classmates
+          <i class="fa-brands fa-whatsapp"></i> WhatsApp
+        </button>
+        <button onclick="shareTg()" class="px-4 py-2.5 rounded-xl bg-paper hover:bg-white text-ink border border-line hover:border-ink text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+          <i class="fa-brands fa-telegram text-sky-600"></i> Telegram
+        </button>
+        <button onclick="copyShareCard()" class="px-4 py-2.5 rounded-xl bg-paper hover:bg-white text-muted hover:text-ink border border-line text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+          <i class="fa-solid fa-share-nodes"></i> Copy Snippet
         </button>
       </div>
     </div>
@@ -85,9 +91,19 @@
       body: JSON.stringify({ opportunity_id: id, status: 'Pending Review' })
     });
   }
+  function buildShareSnippet() {
+    return `*{{ opp.title }}* @ {{ opp.organization }}\nStipend: {{ opp.stipend }}\nLocation: {{ opp.location }}\n\nApply & generate a free CV-tailored cold email:\n${window.location.href}`;
+  }
   function shareWa() {
-    const msg = `*{{ opp.title }}* @ {{ opp.organization }}\nStipend: {{ opp.stipend }}\nLocation: {{ opp.location }}\n\nApply here: ${window.location.href}`;
-    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    window.open(`https://wa.me/?text=${encodeURIComponent(buildShareSnippet())}`, '_blank');
+  }
+  function shareTg() {
+    const url = encodeURIComponent(window.location.href);
+    const txt = encodeURIComponent(`{{ opp.title }} @ {{ opp.organization }} ({{ opp.stipend }})`);
+    window.open(`https://t.me/share/url?url=${url}&text=${txt}`, '_blank');
+  }
+  function copyShareCard() {
+    copyTextValue(buildShareSnippet(), 'Copied share snippet for campus groups!');
   }
 </script>
 {% endblock %}

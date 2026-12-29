@@ -39,13 +39,19 @@ def clean_html(raw: str, max_len: int = 500) -> str:
     return text[:max_len]
 
 
+_STRICT_INTERN_RE = re.compile(
+    r"\b(?:intern|internship|internships|fellow|fellowship|trainee|apprentice|apprenticeship|co-op|coop|werkstudent|working\s+student)\b",
+    re.IGNORECASE,
+)
+_EARLY_CAREER_RE = re.compile(
+    r"\b(?:intern|internship|internships|fellow|fellowship|trainee|apprentice|apprenticeship|co-op|coop|werkstudent|working\s+student|junior|graduate|new\s+grad|research\s+assistant|editorial\s+assistant|production\s+assistant)\b",
+    re.IGNORECASE,
+)
+
+
+def is_strict_intern_title(title: str) -> bool:
+    return bool(_STRICT_INTERN_RE.search(title or ""))
+
+
 def is_early_career_title(title: str) -> bool:
-    tl = (title or "").lower()
-    return any(
-        w in tl
-        for w in [
-            "intern", "internship", "fellow", "fellowship", "trainee",
-            "apprentice", "summer", "co-op", "coop", "junior", "graduate",
-            "analyst", "associate", "writer", "editor", "researcher",
-        ]
-    )
+    return bool(_EARLY_CAREER_RE.search(title or ""))

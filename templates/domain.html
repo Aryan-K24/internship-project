@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Verified Paid {{ dom.label }} Internships &amp; Fellowships | OpportunityAtlas{% endblock %}
+{% block meta_desc %}Browse {{ opps | length }} verified paid {{ dom.label }} internships, fellowships, and remote opportunities across India &amp; globally with ₹0 CV-tailored cold emails.{% endblock %}
+{% block og_tags %}
+  <meta property="og:title" content="Paid {{ dom.label }} Internships &amp; Fellowships">
+  <meta property="og:description" content="{{ opps | length }} verified paid roles across India &amp; global portals with instant CV cold emails.">
+{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+  <div class="sheet rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div>
+      <span class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">VERIFIED STREAM DIRECTORY • {{ opps | length }} ACTIVE ROLES</span>
+      <h1 class="font-display font-bold text-2xl sm:text-4xl text-ink mt-1 tracking-tight">
+        <i class="fa-solid {{ dom.icon }} text-accent mr-2"></i>{{ dom.label }}
+      </h1>
+      <p class="text-xs sm:text-sm text-muted mt-2 max-w-2xl">
+        Every listing below is checked for paid stipends or funded fellowships. Open any role for an auto-tailored cold email built from your CV.
+      </p>
+    </div>
+    <div class="flex flex-wrap gap-2.5 shrink-0">
+      <a href="/profile" class="px-4 py-2.5 rounded-xl bg-accent hover:bg-accent-dark text-white text-xs font-bold shadow-sm transition">
+        <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Upload CV &amp; Auto-Draft
+      </a>
+      <a href="/" class="px-4 py-2.5 rounded-xl bg-paper hover:bg-white border border-line text-ink text-xs font-semibold transition">
+        Full Multi-Stream Index
+      </a>
+    </div>
+  </div>
+
+  <!-- Switch Stream Pills -->
+  <div class="flex items-center gap-2 overflow-x-auto pb-1">
+    {% for key, item in domains.items() %}
+    <a href="/domain/{{ key }}" class="px-4 py-2 rounded-xl {{ 'bg-ink text-paper font-bold' if key == slug else 'bg-white text-ink border border-line hover:border-ink font-semibold' }} text-xs whitespace-nowrap transition flex items-center gap-2">
+      <i class="fa-solid {{ item.icon }} {{ 'text-amber-300' if key == slug else 'text-accent' }}"></i>
+      <span>{{ item.short }}</span>
+    </a>
+    {% endfor %}
+  </div>
+
+  <!-- Server-Rendered Role Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    {% for o in opps %}
+    <article class="sheet sheet-interactive rounded-2xl p-5 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-wider text-muted pb-3 border-b border-line/70">
+          <span class="font-bold text-ink">{{ o.opp_type }}</span>
+          <span>{{ 'IN' if o.region == 'India' else 'GLOBAL' }} • {{ o.source }}</span>
+        </div>
+        <div class="mt-3.5">
+          <a href="/role/{{ o.id }}" class="font-bold text-base text-ink leading-snug hover:text-accent transition line-clamp-2 block">
+            {{ o.title }}
+          </a>
+          <p class="text-xs font-semibold text-muted mt-1">{{ o.organization }}</p>
+        </div>
+        <div class="mt-3.5 flex flex-wrap items-center gap-2 text-[11px]">
+          <span class="text-muted font-medium"><i class="fa-solid fa-location-dot mr-1 text-stone-400"></i>{{ o.location }}</span>
+          <span class="px-2.5 py-0.5 rounded-md bg-forest-soft text-forest border border-forest-border font-mono font-semibold">{{ o.stipend }}</span>
+        </div>
+        <p class="mt-3 text-xs text-muted line-clamp-2 leading-relaxed">{{ o.description or o.eligibility }}</p>
+      </div>
+      <div class="mt-5 pt-3.5 border-t border-line/70 flex items-center justify-between gap-2">
+        <a href="/role/{{ o.id }}" class="px-3 py-1.5 rounded-xl bg-paper hover:bg-stone-200/70 text-ink text-xs font-semibold border border-line transition">
+          <i class="fa-solid fa-envelope-open-text text-accent mr-1"></i> Cold Email &amp; Details
+        </a>
+        <a href="{{ o.url }}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-xl bg-ink hover:bg-accent text-paper font-bold text-xs transition">
+          Apply ↗
+        </a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -9,9 +9,18 @@ _UNSTOP_QUERIES = [
     ("finance", "commerce"),
     ("consulting", "commerce"),
     ("content writing", "content"),
+    ("journalism", "content"),
+    ("copywriting", "content"),
+    ("editorial", "content"),
+    ("social media", "content"),
     ("video editing", "media_design"),
     ("ui ux design", "media_design"),
+    ("graphic design", "media_design"),
     ("mechanical", "core_eng"),
+    ("electrical", "core_eng"),
+    ("electronics", "core_eng"),
+    ("biotech", "core_eng"),
+    ("research", "research"),
 ]
 
 _INTERNSHALA_CATEGORIES = [
@@ -21,10 +30,18 @@ _INTERNSHALA_CATEGORIES = [
     ("accounting-internship", "commerce", "₹8,000 - ₹18,000 / month"),
     ("content-writing-internship", "content", "₹8,000 - ₹16,000 / month"),
     ("copywriting-internship", "content", "₹10,000 - ₹18,000 / month"),
+    ("journalism-internship", "content", "₹8,000 - ₹15,000 / month"),
+    ("editorial-internship", "content", "₹8,000 - ₹16,000 / month"),
+    ("social-media-marketing-internship", "content", "₹8,000 - ₹15,000 / month"),
     ("video-making-editing-internship", "media_design", "₹10,000 - ₹22,000 / month"),
     ("ui-ux-design-internship", "media_design", "₹12,000 - ₹25,000 / month"),
+    ("graphic-design-internship", "media_design", "₹10,000 - ₹20,000 / month"),
     ("mechanical-internship", "core_eng", "₹10,000 - ₹18,000 / month"),
     ("electronics-internship", "core_eng", "₹10,000 - ₹20,000 / month"),
+    ("electrical-engineering-internship", "core_eng", "₹10,000 - ₹18,000 / month"),
+    ("civil-internship", "core_eng", "₹10,000 - ₹18,000 / month"),
+    ("biotechnology-internship", "core_eng", "₹8,000 - ₹16,000 / month"),
+    ("market-research-internship", "research", "₹10,000 - ₹18,000 / month"),
 ]
 
 
@@ -95,4 +112,4 @@ def _scout_internshala(max_per_cat: int = 4) -> list[dict]:
 
 
 def fetch_india_portals() -> list[dict]:
-    return _scout_unstop(per_kw=4) + _scout_internshala(max_per_cat=4)
+    return _scout_unstop(per_kw=6) + _scout_internshala(max_per_cat=6)

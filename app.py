@@ -4,7 +4,7 @@ import hashlib
 import hmac
 import os
 from fastapi import FastAPI, Request, Form, UploadFile, File
-from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
+from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
 from fastapi.templating import Jinja2Templates
 
 from core.constants import DOMAINS
@@ -17,6 +17,7 @@ from core.database import (
     get_platform_stats,
     get_user_profile,
     init_db,
+    list_active_role_ids,
     list_opportunities,
     save_user_profile,
     set_user_application_status,
@@ -64,6 +65,11 @@ def _get_current_user(request: Request) -> dict:
 @app.on_event("startup")
 def on_startup():
     init_db()
+    if get_platform_stats()["total_active"] == 0:
+        try:
+            run_all_sources()
+        except Exception as e:
+            print(f"[Boot] Initial scout warning: {e}")
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -75,6 +81,43 @@ def page_explore(request: Request):
         "index.html",
         {"active_page": "explore", "current_user": user, "domains": DOMAINS, "stats": stats},
     )
+
+
+@app.get("/domain/{slug}", response_class=HTMLResponse)
+def page_domain_hub(request: Request, slug: str):
+    if slug not in DOMAINS:
+        return HTMLResponse("Stream not found", status_code=404)
+    user = _get_current_user(request)
+    opps = list_opportunities(domain=slug, user_id=user["id"], tracker_filter="active", limit=150)
+    return templates.TemplateResponse(
+        request,
+        "domain.html",
+        {
+            "active_page": "explore",
+            "current_user": user,
+            "slug": slug,
+            "dom": DOMAINS[slug],
+            "domains": DOMAINS,
+            "opps": opps,
+        },
+    )
+
+
+@app.get("/robots.txt", response_class=PlainTextResponse)
+def robots_txt(request: Request):
+    base = str(request.base_url).rstrip("/")
+    return f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n"
+
+
+@app.get("/sitemap.xml")
+def sitemap_xml(request: Request):
+    base = str(request.base_url).rstrip("/")
+    urls = [f"{base}/", f"{base}/profile", f"{base}/tracker", f"{base}/sponsor"]
+    urls.extend(f"{base}/domain/{slug}" for slug in DOMAINS)
+    urls.extend(f"{base}/role/{rid}" for rid in list_active_role_ids(limit=500))
+    items = "".join(f"<url><loc>{u}</loc></url>" for u in urls)
+    xml = f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{items}</urlset>'
+    return Response(content=xml, media_type="application/xml")
 
 
 @app.get("/role/{opp_id}", response_class=HTMLResponse)
@@ -252,7 +295,7 @@ def api_opportunities(
     search: str = "",
     sort: str = "newest",
     tracker_filter: str = "feed",
-    limit: int = 300,
+    limit: int = 600,
 ):
     user = _get_current_user(request)
     opps = list_opportunities(
